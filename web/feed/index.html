@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ref.js?v=aca83dc3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NumnSocial: write, connect and tip in NUMN</title>
+<meta name="description" content="Write posts, follow people, like and comment, and tip writers in NUMN straight from your wallet. The NUMN community feed.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/ecosystem/logo.svg">
+<link rel="stylesheet" href="/games/dvbar.css?v=aca83dc3">
+<style>
+:root{--bg:#070b14;--card:#0f172a;--card2:#111c33;--line:#1f2a44;--ink:#e5e7eb;--muted:#94a3b8;--acc:#15a9f6;--gold:#FEBD19;--ok:#22c55e;--bad:#f87171;--pink:#f43f5e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:14px 12px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);outline:none}
+textarea.inp{resize:vertical;min-height:80px}
+.btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#111}.btn.red{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:6px;margin:4px 0 12px;overflow-x:auto}.tabs .btn.on{background:var(--card2);border-color:var(--acc);color:#fff}
+.ph{display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#fff;cursor:pointer}
+.av.s{width:32px;height:32px;font-size:13px}
+.ph .t{flex:1;min-width:0}.ph b{cursor:pointer}.ph small{display:block;color:var(--muted);font-size:12.5px}
+.badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.badge.admin{background:#7c3aed;color:#fff}.badge.mod{background:#0369a1;color:#fff}
+.tick{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:10px;font-weight:900;margin-left:5px;vertical-align:middle}
+.aibox{margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.08)}
+.aibox .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.aibox select{flex:1;min-width:110px}
+.tickcard{margin-top:10px;padding:12px;border-radius:12px;background:linear-gradient(135deg,rgba(29,155,240,.18),rgba(29,155,240,.04));border:1px solid rgba(29,155,240,.5)}
+.post h3{margin:10px 0 4px;font-size:18px}
+.post .bd{white-space:pre-wrap;word-wrap:break-word;line-height:1.5;margin:6px 0}
+.post .bd.clip{max-height:260px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.post img.pi{width:100%;max-height:520px;object-fit:cover;border-radius:12px;margin-top:8px;cursor:zoom-in;background:#0b1220}
+.acts{display:flex;gap:4px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px;flex-wrap:wrap}
+.acts button{background:transparent;border:0;color:var(--muted);padding:7px 10px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.acts button:hover{background:rgba(255,255,255,.05);color:var(--ink)}.acts button.on{color:var(--pink)}
+.boost{font-size:11.5px;font-weight:700;color:#111;background:var(--gold);border-radius:999px;padding:2px 8px}
+.ment{color:var(--acc);cursor:pointer}
+.more{width:100%;margin:8px 0}
+.cm{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.cm .x{flex:1;min-width:0}
+.cm .x b{font-size:14px}.cm .x div{white-space:pre-wrap;word-wrap:break-word;font-size:14.5px}.cm small{color:var(--muted);font-size:12px}
+.cm button{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:12px}
+.prof{text-align:center}.prof .av{width:76px;height:76px;font-size:30px;margin:0 auto 8px}
+.prof .st{display:flex;justify-content:center;gap:22px;margin:10px 0;color:var(--muted)}.prof .st b{display:block;color:var(--ink);font-size:18px}
+.modal{position:fixed;inset:0;background:rgba(5,8,16,.7);display:none;place-items:center;z-index:300;padding:12px}
+.modal.show{display:grid}.box{background:#111827;border:1px solid #334155;border-radius:16px;padding:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.box h3{margin:0 0 10px}.box label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.msg{min-height:1.2em;font-size:14px;margin-top:8px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.warn{color:#fbbf24}
+.menu{position:fixed;z-index:350;background:#1f2937;border:1px solid #334155;border-radius:10px;padding:6px 0;min-width:170px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.menu.on{display:block}.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;padding:9px 16px;cursor:pointer}
+.menu button:hover{background:rgba(255,255,255,.06)}.menu button.red{color:var(--bad)}
+.viewer{position:fixed;inset:0;background:#000;z-index:500;display:none;place-items:center}.viewer.on{display:grid}
+.viewer img{max-width:100vw;max-height:100dvh;object-fit:contain}.viewer button{position:absolute;top:12px;right:12px;font-size:24px;background:rgba(255,255,255,.15);border:0;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.compose .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.prev img{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
+</style>
+<link rel="stylesheet" href="/feed/plus.css?v=aca83dc3">
+</head>
+<body>
+<header class="dvbar"><div class="in">
+  <a class="brand" href="/ecosystem/"><img src="/ecosystem/logo.svg" alt="NUMN" style="width:auto;height:22px;border-radius:0"><span><small>NumnSocial</small></span></a>
+  <nav><a href="/ecosystem/">Ecosystem</a><a class="on" href="/feed/">Social</a><a href="/chat/">Chat</a><a href="/groups/">Groups</a><a href="/market/">Market</a><a href="/freelance/">Freelance</a><a href="/academy/">Academy</a><a href="/card/">Card</a><a href="/pets/">Pets</a><a href="/mine/">Mine</a></nav>
+  <div class="sp"></div>
+  <button id="walletBtn">Connect wallet</button>
+</div></header>
+
+<div class="wrap">
+  <div id="profile"></div>
+
+  <div class="card compose" id="compose">
+    <div class="ph"><div class="av s" id="cAv">?</div><input class="inp" id="cTitle" maxlength="200" placeholder="Title (optional)"></div>
+    <div class="tb" id="cBar" hidden></div>
+    <textarea class="inp" id="cBody" maxlength="10000" placeholder="What's on your mind? Type @ to tag a person, # for a topic." style="margin-top:8px"></textarea>
+    <div class="prev" id="cPrev"></div>
+    <div class="row">
+      <label class="btn" style="cursor:pointer">📷 Photo<input type="file" id="cPic" accept="image/*" hidden></label>
+      <button class="btn" id="aiOpen" type="button">✨ Write with AI</button>
+      <button class="btn" id="cMore" type="button" aria-haspopup="true" title="Schedule, drafts, auto post">⋯</button>
+      <span style="flex:1"></span>
+      <button class="btn pri" id="cGo">Post</button>
+    </div>
+    <div class="msg" id="cMsg"></div>
+    <div class="aibox" id="aiBox" hidden>
+      <b>✨ AI writer</b> <small style="color:var(--muted)">Give a heading — AI writes the full post and makes a picture. You can edit before posting.</small>
+      <input class="inp" id="aiTopic" maxlength="200" placeholder="Heading, e.g. 5 ways to keep your crypto wallet safe" style="margin-top:8px">
+      <div class="r"><select class="inp" id="aiLang"><option>English</option><option>French</option><option>Swahili</option><option>Hausa</option><option>Yoruba</option><option>Arabic</option><option>Urdu</option><option>Spanish</option><option>Portuguese</option></select>
+      <select class="inp" id="aiLen"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="aiImg" checked> Picture</label></div>
+      <button class="btn pri" id="aiGo" type="button" style="width:100%;margin-top:8px">Write it</button>
+      <div class="msg" id="aiMsg"></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="btn on" data-t="latest">🆕 Latest</button>
+    <button class="btn" data-t="following">👥 Following</button>
+    <button class="btn" data-t="trending">🔥 Trending</button>
+    <button class="btn" data-t="network">🤝 Network</button>
+    <button class="btn" data-t="writers">🏆 Writers</button>
+    <button class="btn" data-t="reports" id="repTab" hidden>🛡 Reports</button>
+  </div>
+  <div id="list"></div>
+  <button class="btn more" id="more" hidden>Load more</button>
+</div>
+
+<div class="menu" id="pMenu"></div>
+<div class="viewer" id="viewer"><img id="vImg" alt=""><button id="vX">✕</button></div>
+
+<div class="modal" id="mPost"><div class="box">
+  <div style="display:flex;align-items:center;gap:8px"><b style="flex:1">Post</b><button class="btn" data-close>Close</button></div>
+  <div id="dPost" style="margin-top:10px"></div>
+  <div id="dTips"></div>
+  <h4 style="margin:14px 0 4px">Comments</h4>
+  <div id="dComments"></div>
+  <div id="rTo" class="rto" hidden><span id="rToN"></span><button id="rToX" aria-label="Cancel reply">✕</button></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><input class="inp" id="dText" maxlength="2000" placeholder="Write a comment… (@username to mention)"><button class="btn pri" id="dSend">Send</button></div>
+  <div class="msg" id="dMsg"></div>
+</div></div>
+
+<div class="modal" id="mTip"><div class="box">
+  <h3>💸 Tip in NUMN</h3>
+  <p style="color:var(--muted);font-size:13px;margin:0">Goes straight from your wallet to <b id="tTo"></b> on Numen. NUMN takes nothing and never holds it.</p>
+  <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap" id="tQuick"></div>
+  <label>Amount (NUMN)</label><input class="inp" id="tAmt" inputmode="decimal" placeholder="0.00"><small style="color:var(--muted)" id="tUsd"></small>
+  <div class="msg" id="tMsg"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn gold" id="tGo" style="flex:1">Send tip</button></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted);font-size:13px">Sent it from another wallet app?</summary>
+    <input class="inp" id="tTx" placeholder="Paste the transaction hash 0x…" style="margin-top:6px"><button class="btn" id="tTxGo" style="width:100%;margin-top:6px">Check it</button></details>
+</div></div>
+
+<div class="modal" id="mEdit"><div class="box">
+  <h3>✏️ Edit post</h3>
+  <label>Title</label><input class="inp" id="eTitle" maxlength="200">
+  <label>Text</label><textarea class="inp" id="eBody" maxlength="10000" rows="7"></textarea>
+  <div class="msg" id="eMsg"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn pri" id="eGo" style="flex:1">Save</button></div>
+</div></div>
+
+<div class="modal" id="mRep"><div class="box">
+  <h3>🚩 Report</h3>
+  <label>Reason</label><select class="inp" id="rReason"><option value="spam">Spam</option><option value="abuse">Abusive or threatening</option><option value="scam">Scam or fraud</option><option value="other">Something else</option></select>
+  <label>Details (optional)</label><input class="inp" id="rNote" maxlength="500">
+  <div class="msg" id="rMsg"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn red" id="rGo" style="flex:1">Send report</button></div>
+</div></div>
+
+<script src="/card/vendor/qrgen.js"></script>
+<script src="/games/sg-core.js?v=aca83dc3"></script>
+<script src="/chat/avatar.js?v=aca83dc3"></script>
+<script src="/chat/bell.js?v=aca83dc3"></script>
+<script src="/chat/stickers.js?v=aca83dc3"></script>
+<script src="/feed/plus.js?v=aca83dc3"></script>
+<script>
+(function(){
+var API = "/api/shop/drops/fd/", BTN = "0x0000000000000000000000000000000000000802";
+var $ = function(id){ return document.getElementById(id); }, esc = DV.esc;
+var tab = "latest", user = null, next = 0, role = "", me = "", rate = 0, posts = {}, cur = null, repTarget = null, pic = null;
+function show(id, t, k){ var e = $(id); e.className = "msg " + (k || ""); e.innerHTML = t || ""; }
+function color(w){ var h = 0; for (var i = 2; i < 12; i++) h = (h * 31 + w.charCodeAt(i)) % 360; return "hsl(" + h + ",50%,42%)"; }
+function avHtml(u, cls){ return '<div class="av ' + (cls || "") + '" style="background:' + color(u.wallet) + '" data-u="' + u.wallet + '">' + ((window.SCAvatar && SCAvatar.inner(u)) || esc((u.name || u.username || u.wallet.slice(2)).charAt(0).toUpperCase())) + "</div>"; }
+function badge(u){ return (u.tick ? '<span class="tick" title="Blue tick">✔</span>' : "") + (u.role === "admin" ? '<span class="badge admin">ADMIN</span>' : u.role === "mod" ? '<span class="badge mod">MOD</span>' : ""); }
+function ago(iso){ var s = (Date.now() - new Date(iso)) / 1000; return s < 60 ? "now" : s < 3600 ? Math.floor(s / 60) + "m" : s < 86400 ? Math.floor(s / 3600) + "h" : s < 604800 ? Math.floor(s / 86400) + "d" : new Date(iso).toLocaleDateString([], {day: "numeric", month: "short"}); }
+function rich(t){ return NS.rich(t); }
+function signed(){ return !!(DV.auth.token && (!DV.wallet || DV.auth.wallet === DV.wallet)); }
+function modal(id, on){ $(id).classList[on ? "add" : "remove"]("show"); }
+document.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = function(){ b.closest(".modal").classList.remove("show"); }; });
+document.addEventListener("click", function(e){ if (!e.target.closest(".menu,[data-m]")) $("pMenu").classList.remove("on"); });
+async function needSign(){ if (signed()) return true; try { await DV.signIn(); return true; } catch(e){ DV.alert(DV.errText(e)); return false; } }
+
+/* ---------------- list ---------------- */
+function card(p){
+  posts[p.id] = p;
+  var d = document.createElement("div"); d.className = "card post"; d.dataset.id = p.id;
+  if (p.deleted){ d.innerHTML = '<div class="empty" style="padding:8px">' + (p.mod_removed ? "🛡 Removed by a moderator" : "🗑 Deleted") + "</div>"; return d; }
+  var long = (p.body || "").length > 700;
+  d.innerHTML = '<div class="ph">' + avHtml(p.author) + '<div class="t"><b data-u="' + p.author.wallet + '">' + esc(p.author.label) + "</b>" + badge(p.author)
+    + "<small>" + (p.author.username ? "@" + esc(p.author.username) + " · " : "") + ago(p.created) + (p.edited ? " · edited" : "") + (p.ai ? " · 🤖 written with AI" : "") + "</small></div>"
+    + (p.boosted ? '<span class="boost">🚀 Boosted</span>' : "") + '<button class="btn" data-m style="border:0;padding:6px 10px">⋯</button></div>'
+    + (p.title ? "<h3>" + esc(p.title) + "</h3>" : "")
+    + (p.body ? '<div class="bd' + (long ? " clip" : "") + '">' + rich(p.body) + "</div>" + (long ? '<a href="#" data-open>Read more</a>' : "") : "")
+    + (p.image ? '<img class="pi" src="' + esc(p.image) + '" alt="" loading="lazy" data-zoom>' : "")
+    + (p.repost ? NS.quote(p.repost) : "")
+    + '<div class="acts"><button data-like class="' + (p.liked ? "on" : "") + '">' + (p.liked ? "❤️" : "🤍") + "</button>" + (p.likes ? '<button data-likers class="cnt">' + p.likes + "</button>" : "")
+    + '<button data-open>💬 ' + p.comments + "</button>"
+    + '<button data-repost title="Repost">🔁 ' + (p.reposts || "") + "</button>"
+    + (p.mine ? '<button data-mytips title="Tips you received">💸 ' + esc(+p.tips > 0 ? p.tips : "0") + " NUMN</button>" : '<button data-tip>💸 Tip</button>') + (!p.mine && +p.tips > 0 ? '<button data-open>💸 ' + esc(p.tips) + " NUMN</button>" : "")
+    + (p.mine ? '<button data-boost>🚀 Boost</button>' : "") + '<button data-share>↗ Share</button></div>';
+  return d;
+}
+async function load(reset){
+  if (reset){ next = 0; $("list").innerHTML = '<p class="empty">Loading…</p>'; }
+  if (tab === "reports") return loadReports();
+  if (tab === "network" || tab === "writers"){ $("more").hidden = true; return NS[tab](); }
+  var q = "posts?tab=" + tab + (user ? "&u=" + encodeURIComponent(user) : "") + (tag ? "&tag=" + encodeURIComponent(tag) : "") + (next ? "&before=" + next : "");
+  try { var d = await DV.api(API + q); } catch(e){ $("list").innerHTML = '<p class="empty">' + esc(e.status === 401 ? "Connect your wallet to see people you follow." : e.message) + "</p>"; $("more").hidden = true; return; }
+  role = d.role || ""; me = d.me || ""; tickUsd = d.tick_usd || "1"; aiOn = d.ai !== false; $("repTab").hidden = !(role === "admin" || role === "mod");
+  if (reset) $("list").innerHTML = "";
+  if (d.profile) paintProfile(d.profile);
+  d.posts.forEach(function(p){ $("list").appendChild(card(p)); });
+  if (reset && !d.posts.length) $("list").innerHTML = '<p class="empty">' + (tab === "following" ? "Nothing yet. Follow people to fill this tab." : "No posts yet. Be the first!") + "</p>";
+  next = d.next; $("more").hidden = !d.more;
+}
+$("more").onclick = function(){ load(false); };
+document.querySelectorAll("#tabs [data-t]").forEach(function(b){ b.onclick = function(){
+  tab = b.dataset.t; document.querySelectorAll("#tabs [data-t]").forEach(function(x){ x.classList.toggle("on", x === b); });
+  if (tab !== "reports" && (user || tag)){ user = null; tag = ""; $("profile").innerHTML = ""; history.replaceState(null, "", "/feed/"); }
+  load(true); }; });
+
+/* profile view */
+function paintProfile(u){
+  $("profile").innerHTML = '<div class="card prof">' + avHtml(u) + "<h2 style=\"margin:4px 0\">" + esc(u.label) + badge(u) + "</h2>"
+    + '<small style="color:var(--muted);word-break:break-all">' + (u.username ? "@" + esc(u.username) + " · " : "") + esc(u.wallet) + "</small>"
+    + '<div class="st"><span><b>' + u.posts + "</b>posts</span><span><b id=\"fc\">" + u.followers + "</b>followers</span><span><b>" + u.following + "</b>following</span><span><b>" + u.connections + "</b>connections</span></div>" + NS.cv(u, me)
+    + (u.wallet !== me ? '<button class="btn ' + (u.i_follow ? "" : "pri") + '" id="fol">' + (u.i_follow ? "✓ Following" : "➕ Follow") + '</button> ' + NS.connBtn(u) + ' <a class="btn" href="/chat/?u=' + u.wallet + '" style="text-decoration:none">💬 Message</a>' : "")
+    + ' <a class="btn" href="/feed/" style="text-decoration:none">← All posts</a>'
+    + (u.wallet === me ? '<div class="tickcard">' + (u.tick ? '<b><span class="tick">✔</span> Blue tick active</b> until ' + new Date(u.tick_until * 1000).toLocaleDateString() + ' · includes unlimited groups'
+        : '<b><span class="tick">✔</span> Get the blue tick</b><br><small>$' + esc(tickUsd) + ' in NUMN for 30 days · shows on your posts, profile and chat · includes unlimited groups</small>')
+        + '<br><button class="btn pri" id="tickBuy" style="margin-top:8px">' + (u.tick ? "Add 30 more days" : "Get blue tick") + "</button></div>" : "")
+    + "</div>";
+  NS.bindProfile(u);
+  var tb = $("tickBuy"); if (tb) tb.onclick = buyTick;
+  var f = $("fol"); if (f) f.onclick = async function(){ if (!(await needSign())) return; try { var r = await DV.api(API + "follow", {method: "POST", body: {u: u.wallet}}); f.textContent = r.following ? "✓ Following" : "➕ Follow"; f.className = "btn " + (r.following ? "" : "pri"); $("fc").textContent = r.followers; } catch(e){ DV.alert(e.message); } };
+}
+var tag = "";
+function openTag(g){ tag = String(g).toLowerCase(); user = null; tab = "latest"; document.querySelectorAll("#tabs [data-t]").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "latest"); });
+  $("profile").innerHTML = '<div class="card" style="display:flex;align-items:center;gap:10px"><b style="flex:1;font-size:18px">#' + esc(tag) + '</b><button class="btn" id="tgX">Show all posts</button></div>'; $("tgX").onclick = function(){ location.href = "/feed/"; };
+  history.replaceState(null, "", "/feed/?tag=" + encodeURIComponent(tag)); window.scrollTo(0, 0); load(true); }
+function openUser(u){ tag = ""; user = u; tab = "latest"; document.querySelectorAll("#tabs [data-t]").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "latest"); }); history.replaceState(null, "", "/feed/?u=" + encodeURIComponent(u)); window.scrollTo(0, 0); load(true); }
+
+/* clicks on cards */
+document.addEventListener("click", async function(e){
+  var u = e.target.closest("[data-u]"); if (u && !e.target.closest(".menu")){ e.preventDefault(); modal("mPost", false); openUser(u.dataset.u); return; }
+  var z = e.target.closest("[data-zoom]"); if (z){ $("vImg").src = z.src; $("viewer").classList.add("on"); return; }
+  var qt = e.target.closest("[data-q]"); if (qt){ openPost(+qt.dataset.q); return; }
+  var hg = e.target.closest("[data-tag]"); if (hg){ modal("mPost", false); openTag(hg.dataset.tag); return; }
+  var c = e.target.closest(".post"); if (!c || !posts[c.dataset.id]) return;
+  var p = posts[c.dataset.id];
+  if (e.target.closest("[data-open]")){ e.preventDefault(); openPost(p.id); }
+  else if (e.target.closest("[data-like]")){ if (!(await needSign())) return; try { var r = await DV.api(API + "posts/" + p.id + "/like", {method: "POST", body: {}}); p.liked = r.liked; p.likes = r.likes; c.replaceWith(card(p)); } catch(x){ DV.alert(x.message); } }
+  else if (e.target.closest("[data-tip]")) openTip(p);
+  else if (e.target.closest("[data-boost]")) boost(p);
+  else if (e.target.closest("[data-share]")) NS.share(p);
+  else if (e.target.closest("[data-mytips]")) DV.alert("These are the tips on your post. You can\u2019t tip yourself; other members see a 💸 Tip button here.");
+  else if (e.target.closest("[data-likers]")) NS.likers(p);
+  else if (e.target.closest("[data-repost]")) NS.repost(p);
+  else if (e.target.closest("[data-m]")){ var r2 = e.target.closest("[data-m]").getBoundingClientRect(); postMenu(p, r2.right - 170, r2.bottom + 4); }
+});
+$("vX").onclick = function(){ $("viewer").classList.remove("on"); };
+function postMenu(p, x, y){
+  var M = $("pMenu"), h = "";
+  if (p.can_edit) h += '<button data-a="edit">✏️ Edit</button>';
+  if (p.mine) h += '<button data-a="del" class="red">🗑 Delete</button>';
+  if (!p.mine) h += '<button data-a="rep" class="red">🚩 Report</button>';
+  if (!p.mine && (role === "admin" || role === "mod")) h += '<button data-a="mdel" class="red">🛡 Remove (moderator)</button>';
+  h += '<button data-a="copy">🔗 Copy link</button>';
+  M.innerHTML = h; M.classList.add("on");
+  M.style.left = Math.max(6, Math.min(x, innerWidth - 180)) + "px"; M.style.top = Math.min(y, innerHeight - M.offsetHeight - 6) + "px";
+  M.querySelectorAll("button").forEach(function(b){ b.onclick = function(){ M.classList.remove("on"); postAct(b.dataset.a, p); }; });
+}
+async function postAct(a, p){
+  if (a === "nft"){ location.href = "/nft/?post=" + p.id; return; }
+  if (a === "copy"){ navigator.clipboard && navigator.clipboard.writeText(location.origin + "/feed/?p=" + p.id); return; }
+  if (a === "edit"){ cur = p; $("eTitle").value = p.title; $("eBody").value = p.body; show("eMsg", ""); modal("mEdit", true); return; }
+  if (a === "rep"){ if (!(await needSign())) return; repTarget = p; $("rNote").value = ""; show("rMsg", ""); modal("mRep", true); return; }
+  if (!(await DV.confirm(a === "del" ? "Delete this post?" : "Remove this post as a moderator? The author will be told.", {ok: a === "del" ? "Delete" : "Remove"}))) return;
+  try { var r = await DV.api(API + "posts/" + p.id, {method: "POST", body: {action: "delete"}}); var el = document.querySelector('.post[data-id="' + p.id + '"]'); if (el) el.replaceWith(card(r.post)); } catch(e){ DV.alert(e.message); }
+}
+$("eGo").onclick = async function(){ try { var r = await DV.api(API + "posts/" + cur.id, {method: "POST", body: {action: "edit", title: $("eTitle").value, body: $("eBody").value}}); var el = document.querySelector('.post[data-id="' + cur.id + '"]'); if (el) el.replaceWith(card(r.post)); modal("mEdit", false); } catch(e){ show("eMsg", esc(e.message), "err"); } };
+$("rGo").onclick = async function(){ try { await DV.api(API + "posts/" + repTarget.id + "/report", {method: "POST", body: {reason: $("rReason").value, note: $("rNote").value, comment: repTarget.comment || 0}}); show("rMsg", "Thanks — the moderators will look at it.", "ok"); setTimeout(function(){ modal("mRep", false); }, 1200); } catch(e){ show("rMsg", esc(e.message), "err"); } };
+
+/* ---------------- one post + comments ---------------- */
+async function openPost(id){
+  noReply();
+  modal("mPost", true); $("dPost").innerHTML = '<p class="empty">Loading…</p>'; $("dComments").innerHTML = ""; $("dTips").innerHTML = ""; show("dMsg", "");
+  try { var d = await DV.api(API + "posts/" + id); } catch(e){ $("dPost").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  paintPost(d.post); role = d.role || role;
+}
+function paintPost(p){
+  cur = p; posts[p.id] = p;
+  var c = card(p); c.style.border = "0"; c.style.padding = "0"; c.querySelector(".bd") && c.querySelector(".bd").classList.remove("clip");
+  var rm = c.querySelector('a[data-open]'); if (rm && rm.textContent === "Read more") rm.remove();
+  $("dPost").innerHTML = ""; $("dPost").appendChild(c);
+  $("dTips").innerHTML = (p.tip_list || []).length ? '<div style="margin-top:10px;font-size:13px;color:var(--muted)">💸 Tips: ' + p.tip_list.map(function(t){ return esc(t.from.label) + ' <a href="' + esc(t.explorer) + '" target="_blank" rel="noopener">' + esc(t.amount) + " NUMN</a>"; }).join(" · ") + "</div>" : "";
+  $("dComments").innerHTML = (p.comment_list || []).length ? "" : '<p style="color:var(--muted);font-size:14px">No comments yet.</p>';
+  NS.threads(p.comment_list || []).forEach(function(cm){
+    var r = document.createElement("div"); r.className = "cm" + (cm.parent ? " re" : "");
+    r.innerHTML = avHtml(cm.author, "s") + '<div class="x"><b data-u="' + cm.author.wallet + '">' + esc(cm.author.label) + "</b>" + badge(cm.author) + " <small>" + ago(cm.created) + "</small><div>"
+      + (cm.deleted ? '<i style="color:var(--muted)">' + (cm.mod_removed ? "🛡 removed by a moderator" : "deleted") + "</i>" : rich(cm.body)) + "</div>" + (cm.deleted ? "" : '<button class="rp" data-reply="' + cm.id + '" data-who="' + esc(cm.author.username || cm.author.wallet) + '" data-label="' + esc(cm.author.label) + '">Reply</button>') + "</div>"
+      + (!cm.deleted ? ((cm.mine || p.mine || role === "admin" || role === "mod") ? '<button data-cdel="' + cm.id + '">🗑</button>' : '<button data-crep="' + cm.id + '">🚩</button>') : "");
+    $("dComments").appendChild(r);
+  });
+  $("dComments").querySelectorAll("[data-reply]").forEach(function(b){ b.onclick = function(){ replyTo = +b.dataset.reply; $("rTo").hidden = false; $("rToN").textContent = "Replying to " + b.dataset.label; $("dText").focus(); }; });
+  $("dComments").querySelectorAll("[data-cdel]").forEach(function(b){ b.onclick = async function(){ if (!(await DV.confirm("Delete this comment?", {ok: "Delete"}))) return; try { var r = await DV.api(API + "posts/" + p.id + "/comment", {method: "POST", body: {delete: +b.dataset.cdel}}); paintPost(r.post); syncCard(r.post); } catch(e){ DV.alert(e.message); } }; });
+  $("dComments").querySelectorAll("[data-crep]").forEach(function(b){ b.onclick = async function(){ if (!(await needSign())) return; repTarget = {id: p.id, comment: +b.dataset.crep}; show("rMsg", ""); modal("mRep", true); }; });
+}
+function syncCard(p){ var el = document.querySelector('#list .post[data-id="' + p.id + '"]'); if (el) el.replaceWith(card(p)); }
+var replyTo = 0; function noReply(){ replyTo = 0; $("rTo").hidden = true; } $("rToX").onclick = noReply;
+$("dSend").onclick = async function(){
+  var t = $("dText").value.trim(); if (!t || !cur) return; if (!(await needSign())) return;
+  try { var r = await DV.api(API + "posts/" + cur.id + "/comment", {method: "POST", body: {body: t, parent: replyTo}}); $("dText").value = ""; noReply(); paintPost(r.post); syncCard(r.post); } catch(e){ show("dMsg", esc(e.message), "err"); }
+};
+$("dText").onkeydown = function(e){ if (e.key === "Enter" && !NS.listOpen()){ e.preventDefault(); $("dSend").click(); } };
+
+/* ---------------- write ---------------- */
+$("cPic").onchange = function(){ pic = this.files[0] || null; if (pic) aiImage = ""; $("cPrev").innerHTML = pic ? '<img src="' + URL.createObjectURL(pic) + '" alt=""> <button class="btn" id="cPx">✕ Remove photo</button>' : ""; var x = $("cPx"); if (x) x.onclick = function(){ pic = null; $("cPic").value = ""; $("cPrev").innerHTML = ""; }; };
+$("cGo").onclick = async function(){
+  var t = $("cBody").value.trim(); if (!t && !pic && !aiImage){ show("cMsg", "Write something first.", "err"); return; }
+  if (!(await needSign())) return;
+  var fd = new FormData(); fd.append("title", $("cTitle").value); fd.append("body", t); if (pic) fd.append("image", pic); else if (aiImage) fd.append("ai_image", aiImage);
+  this.disabled = true;
+  try { var r = await DV.api(API + "posts", {method: "POST", body: fd}); $("cTitle").value = ""; $("cBody").value = ""; pic = null; aiImage = ""; $("cPic").value = ""; $("cPrev").innerHTML = ""; $("aiBox").hidden = true; show("cMsg", "✅ Posted", "ok");
+    if (tab === "latest" && !user){ var e = $("list").querySelector(".empty"); if (e) e.remove(); $("list").prepend(card(r.post)); } }
+  catch(e){ show("cMsg", esc(e.message), "err"); }
+  this.disabled = false;
+};
+
+/* ---------------- tip (wallet to wallet) ---------------- */
+function openTip(p){
+  cur = p; $("tTo").textContent = p.author.label; $("tAmt").value = ""; $("tTx").value = ""; $("tUsd").textContent = ""; show("tMsg", "");
+  $("tQuick").innerHTML = [1, 5, 10, 25].map(function(v){ return '<button class="btn" data-q="' + v + '">' + v + " NUMN</button>"; }).join("");
+  $("tQuick").querySelectorAll("[data-q]").forEach(function(b){ b.onclick = function(){ $("tAmt").value = b.dataset.q; $("tAmt").oninput(); }; });
+  modal("mTip", true);
+}
+$("tAmt").oninput = function(){ var v = parseFloat($("tAmt").value); $("tUsd").textContent = rate && v > 0 ? "≈ $" + (v * rate).toFixed(2) : ""; };
+function toRaw(s){ s = String(s).trim(); if (!/^\d+(\.\d{1,18})?$/.test(s)) return null; var p = s.split("."); return BigInt(p[0]) * 1000000000000000000n + BigInt(((p[1] || "") + "000000000000000000").slice(0, 18)); }
+async function postTip(tx){
+  for (var k = 0; k < 40; k++){
+    var r = await DV.api(API + "posts/" + cur.id + "/tip", {method: "POST", body: {tx_hash: tx}});
+    if (r.status === "done"){ show("tMsg", "✅ Tip sent — thank you!", "ok"); syncCard(r.post); setTimeout(function(){ modal("mTip", false); }, 1200); return; }
+    show("tMsg", "Confirming on Numen (" + (r.confirmations || 0) + "/" + (r.need || 2) + ")…", "warn");
+    await new Promise(function(res){ setTimeout(res, 5000); });
+  }
+  show("tMsg", "Still confirming. Paste the hash later to show it on the post.", "warn");
+}
+$("tGo").onclick = async function(){
+  var raw = toRaw($("tAmt").value), btn = this;
+  if (!raw || raw <= 0n){ show("tMsg", "Enter an amount, up to 18 decimals.", "err"); return; }
+  if (!(await needSign())) return;
+  btn.disabled = true;
+  try {
+    var e = await DV.provider();
+    var a = await e.request({method: "eth_requestAccounts"}), w = (a[0] || "").toLowerCase();
+    if (w !== DV.auth.wallet) throw new Error("Your wallet is open on " + DV.short(w) + ", but you are signed in as " + DV.short(DV.auth.wallet) + ". Switch the account in your wallet and try again. Nothing was sent.");
+    await DV.toBase();
+    var pad = function(h){ return h.replace(/^0x/, "").toLowerCase().padStart(64, "0"); };
+    var bal = BigInt(await e.request({method: "eth_getBalance", params: [w, "latest"]}) || "0x0");
+    if (bal < raw) throw new Error("This wallet has only " + (Number(bal) / 1e18).toFixed(2) + " NUMN.");
+    show("tMsg", DV.isWalletConnect() ? "Open your wallet app and approve the tip…" : "Approve the tip in your wallet…", "warn");
+    var tx = await e.request({method: "eth_sendTransaction", params: [{from: w, to: cur.author.wallet, value: "0x" + raw.toString(16)}]});
+    show("tMsg", "Sent — confirming on Numen…", "warn");
+    await new Promise(function(res){ setTimeout(res, 4000); });
+    await postTip(tx);
+  } catch(x){ show("tMsg", esc(DV.errText(x, "sent")), "err"); }
+  btn.disabled = false;
+};
+$("tTxGo").onclick = async function(){ var tx = $("tTx").value.trim(); if (!/^0x[0-9a-fA-F]{64}$/.test(tx)){ show("tMsg", "Paste the full transaction hash.", "err"); return; } if (!(await needSign())) return; show("tMsg", "Checking on Numen…", "warn"); try { await postTip(tx.toLowerCase()); } catch(e){ show("tMsg", esc(e.message), "err"); } };
+
+/* ---------------- boost ---------------- */
+function boost(p){
+  DV.pay.open({title: "🚀 Boost your post", note: "Your post stays at the top of the Latest feed for 24 hours.",
+    intent: function(){ return DV.api(API + "posts/" + p.id + "/boost", {method: "POST", body: {}}); },
+    onPaid: function(){ load(true); }});
+}
+
+/* ---------------- blue tick ---------------- */
+var tickUsd = "1", aiOn = true;
+async function buyTick(){
+  if (!(await needSign())) return;
+  DV.pay.open({title: "✔ Blue tick — 30 days", note: "Your blue tick shows on your posts, profile and chat for 30 days, and includes unlimited groups.",
+    intent: function(){ return DV.api(API + "tick", {method: "POST", body: {}}); },
+    onPaid: function(){ setTimeout(function(){ openUser(me || DV.auth.wallet); }, 1500); }});
+}
+function myProfile(){ var w = me || DV.auth.wallet; if (w) openUser(w); }
+
+/* ---------------- AI writer ---------------- */
+var aiImage = "";
+$("aiOpen").onclick = function(){ $("aiBox").hidden = !$("aiBox").hidden; if (!$("aiBox").hidden) $("aiTopic").focus(); };
+$("aiGo").onclick = async function(){
+  var topic = $("aiTopic").value.trim(), btn = this;
+  if (topic.length < 4){ show("aiMsg", "Write a heading first.", "err"); return; }
+  if (!(await needSign())) return;
+  btn.disabled = true; show("aiMsg", "✍️ Writing your post… (about 30 seconds)", "warn");
+  try {
+    var r = await DV.api(API + "ai/write", {method: "POST", body: {topic: topic, lang: $("aiLang").value, length: $("aiLen").value, image: $("aiImg").checked ? 1 : 0}});
+    for (var k = 0; k < 60; k++){
+      await new Promise(function(res){ setTimeout(res, 3000); });
+      var j = await DV.api(API + "ai/write/" + r.job);
+      if (j.state === "error") throw new Error(j.detail || "The AI writer could not finish.");
+      if (j.state === "image" || j.state === "done"){ $("cTitle").value = j.title || topic; $("cBody").value = j.body || ""; }
+      if (j.state === "image") show("aiMsg", "🎨 Text ready — making the picture…", "warn");
+      if (j.state === "done"){
+        aiImage = j.image || "";
+        if (aiImage){ pic = null; $("cPic").value = ""; $("cPrev").innerHTML = '<img src="' + esc(aiImage) + '" alt=""> <button class="btn" id="cPx">✕ Remove picture</button>'; $("cPx").onclick = function(){ aiImage = ""; $("cPrev").innerHTML = ""; }; }
+        show("aiMsg", "✅ Done — check it, edit anything, then tap Post." + (r.left != null ? " (" + r.left + " AI posts left today)" : ""), "ok");
+        break;
+      }
+    }
+  } catch(e){ show("aiMsg", esc(e.message), "err"); }
+  btn.disabled = false;
+};
+
+/* ---------------- moderator reports ---------------- */
+async function loadReports(){
+  try { var d = await DV.api(API + "reports"); } catch(e){ $("list").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  $("more").hidden = true; $("list").innerHTML = d.reports.length ? "" : '<p class="empty">No open reports. 🎉</p>';
+  d.reports.forEach(function(r){
+    var c = document.createElement("div"); c.className = "card";
+    c.innerHTML = "<b>" + esc(r.reason) + "</b> · " + ago(r.created) + " · by " + esc(r.reporter.label) + (r.note ? '<div style="margin-top:4px">“' + esc(r.note) + "”</div>" : "")
+      + (r.comment ? '<div style="margin-top:8px;padding:8px;background:var(--card2);border-radius:10px">💬 <b>' + esc(r.comment.author.label) + "</b>: " + esc(r.comment.body || "(deleted)") + "</div>" : "");
+    if (r.post) c.appendChild(card(r.post));
+    var bar = document.createElement("div"); bar.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:8px";
+    bar.innerHTML = (r.post && !r.post.deleted && !r.comment ? '<button class="btn red" data-x="post">🛡 Remove post</button>' : "")
+      + (r.comment && !r.comment.deleted ? '<button class="btn red" data-x="com">🛡 Remove comment</button>' : "")
+      + '<a class="btn" style="text-decoration:none" href="/chat/?mod=1">🔇 Mute (in Chat → Moderation)</a><button class="btn pri" data-x="ok">✅ Handled</button><button class="btn" data-x="dis">Dismiss</button>';
+    bar.querySelectorAll("[data-x]").forEach(function(b){ b.onclick = async function(){
+      try {
+        if (b.dataset.x === "post") await DV.api(API + "posts/" + r.post.id, {method: "POST", body: {action: "delete"}});
+        else if (b.dataset.x === "com") await DV.api(API + "posts/" + r.post.id + "/comment", {method: "POST", body: {delete: r.comment.id}});
+        await DV.api(API + "reports", {method: "POST", body: {id: r.id, action: b.dataset.x === "dis" ? "dismissed" : "handled"}});
+        loadReports();
+      } catch(e){ DV.alert(e.message); } }; });
+    c.appendChild(bar); $("list").appendChild(c);
+  });
+}
+
+/* ---------------- start ---------------- */
+NS.init({$: $, api: DV.api, esc: esc, modal: modal, show: show, card: card, avHtml: avHtml, badge: badge, ago: ago, needSign: needSign, openUser: openUser, openTag: openTag, me: function(){ return me || DV.auth.wallet || ""; },
+  list: $("list"), reload: function(){ load(true); }, take: function(){ return {title: $("cTitle").value, body: $("cBody").value.trim(), pic: pic, ai: aiImage}; },
+  clear: function(){ $("cTitle").value = ""; $("cBody").value = ""; pic = null; aiImage = ""; $("cPic").value = ""; $("cPrev").innerHTML = ""; }, tick: buyTick});
+function paintMe(){ var w = DV.auth.wallet; if (w){ $("cAv").style.background = color(w); $("cAv").textContent = w.charAt(2).toUpperCase();
+  DV.api("/api/shop/drops/so/me").then(function(u){ var h = window.SCAvatar && u.wallet === DV.auth.wallet && SCAvatar.inner(u); if (h) $("cAv").innerHTML = h; }).catch(function(){}); } }
+DV.onChange(function(){ paintMe(); });
+fetch("/api/shop/drops/btn/config/").then(function(r){ return r.json(); }).then(function(j){ rate = +j.rate_usd || 0; }).catch(function(){});
+var q = new URLSearchParams(location.search);
+paintMe();
+if (q.get("u")) openUser(q.get("u"));
+else if (q.get("tag")) openTag(q.get("tag"));
+else if (q.get("net")){ document.querySelector('#tabs [data-t="network"]').click(); }
+else if (q.get("reports")){ tab = "reports"; document.querySelectorAll("#tabs [data-t]").forEach(function(x){ x.classList.toggle("on", x.dataset.t === "reports"); }); load(true).then(function(){ $("repTab").hidden = false; }); }
+else load(true);
+if (q.get("p")) openPost(+q.get("p"));
+if (q.get("drafts")) NS.drafts();
+if (q.get("auto")) NS.auto();
+})();
+</script>
+<script src="/help/help.js?v=aca83dc3" defer></script>
+<script src="/acct/cart.js?v=aca83dc3" defer></script>
+<script src="/acct/avme.js?v=aca83dc3"></script>
+</body>
+</html>

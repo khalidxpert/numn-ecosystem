@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"build": "esbuild entry.js --bundle --minify --format=iife --outfile=wc.js"},
+  "dependencies": {"@walletconnect/ethereum-provider": "^2.26.2", "esbuild": "^0.28.2"}
+}
