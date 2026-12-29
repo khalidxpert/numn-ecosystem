@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ref.js?v=a8899207"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NUMN Freelance — hire people and get paid in NUMN</title>
+<meta name="description" content="Find freelancers for design, writing, video, websites, crypto and more. Chat first, then order. Your NUMN waits safely until you accept the work.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/ecosystem/logo.svg">
+<link rel="stylesheet" href="/games/dvbar.css?v=a8899207">
+<style>
+:root{--bg:#070b14;--card:#0f172a;--card2:#111c33;--line:#1f2a44;--ink:#e5e7eb;--muted:#94a3b8;--acc:#1dbf73;--blue:#15a9f6;--gold:#FEBD19;--ok:#22c55e;--bad:#f87171}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue)}button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);outline:none}
+textarea.inp{resize:vertical;min-height:80px}
+.btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center;color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#111}.btn.red{border-color:var(--bad);color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{border-radius:18px;padding:18px;margin-bottom:12px;background:radial-gradient(circle at 85% 0,rgba(29,191,115,.35),transparent 50%),linear-gradient(135deg,#0b3d2e,#0f172a 70%)}
+.hero h1{margin:0 0 4px;font-size:24px}.hero p{margin:0 0 10px;color:#cbd5e1;font-size:14.5px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs .btn.on{background:var(--card2);border-color:var(--acc);color:#fff}
+.cnt{background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:1px 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:8px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px}.chips button.on{border-color:var(--acc);background:#0b3d2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column}
+.gc:hover{border-color:#334155}.gc .im{aspect-ratio:16/10;background:#0b1222 center/cover no-repeat;display:grid;place-items:center;font-size:40px}
+.gc .t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}.gc b{font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.who{display:flex;gap:8px;align-items:center;font-size:13px}.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
+.who small{color:var(--muted)}.lv{font-size:11px;color:var(--gold);font-weight:700}
+.gc .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:auto;font-size:13px;color:var(--muted)}
+.gc .ft b{color:#fff;font-size:16px}
+.tick{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:9px;font-weight:900}
+.badge{position:absolute;top:8px;left:8px;background:var(--gold);color:#111;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.modal{position:fixed;inset:0;background:rgba(5,8,16,.75);display:none;place-items:center;z-index:300;padding:10px}
+.modal.show{display:grid}.box{background:#111827;border:1px solid #334155;border-radius:16px;padding:16px;width:100%;max-width:640px;max-height:94vh;overflow:auto}
+.box.wide{max-width:900px}.box h3{margin:0 0 10px}.box label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}.xb{float:right}
+.msg{min-height:1.2em;font-size:14px;margin-top:8px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.warn{color:#fbbf24}
+.kv{font-size:14px;color:var(--muted);margin:4px 0}.kv b{color:var(--ink)}
+.gv{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}@media(max-width:720px){.gv{grid-template-columns:1fr}}
+.gim{aspect-ratio:16/10;border-radius:12px;background:#0b1222 center/cover no-repeat;display:grid;place-items:center;font-size:60px}
+.thumbs{display:flex;gap:6px;margin-top:6px}.thumbs img{width:64px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer}
+.side{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2)}
+.oc{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.oc .t{flex:1;min-width:0}.oc b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oc small{color:var(--muted);display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#1e293b;white-space:nowrap}
+.st.active{background:#1e3a8a}.st.revision{background:#7c3aed}.st.delivered{background:#a16207}.st.completed{background:#15803d}.st.cancelled,.st.refunded{background:#475569}.st.disputed{background:#b91c1c}
+.un{background:var(--acc);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:2px 8px}
+/* chat */
+#cv{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);flex-direction:column}#cv.on{display:flex}
+.ch{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:#0b1220}.ch .t{flex:1;min-width:0}.ch small{color:var(--muted);font-size:12.5px;display:block}
+.ib{background:transparent;border:0;font-size:20px;cursor:pointer;width:38px;height:38px;border-radius:50%;color:var(--ink)}
+.gbar{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0d1628;border-bottom:1px solid var(--line);font-size:13.5px}
+.gbar img{width:46px;height:30px;object-fit:cover;border-radius:6px}
+#ml{flex:1;overflow-y:auto;padding:12px 10px;max-width:820px;width:100%;margin:0 auto}
+.m{display:flex;margin:4px 0}.m.me{justify-content:flex-end}.bub{max-width:78%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 11px;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.m.me .bub{background:#0b3d2e;border-color:#166534}.bub small{display:block;font-size:10.5px;color:var(--muted);text-align:right;margin-top:3px;white-space:normal}
+.sys{text-align:center;margin:8px 0}.sys span{font-size:12.5px;color:var(--muted);background:#0f172a;border:1px solid var(--line);border-radius:12px;padding:5px 10px;display:inline-block;max-width:92%}
+.offer{border:1px solid rgba(29,191,115,.6);background:linear-gradient(135deg,rgba(29,191,115,.12),rgba(15,23,42,.6));border-radius:14px;padding:12px;max-width:420px}
+.offer h4{margin:0 0 4px}.offer .p{font-size:22px;font-weight:900;margin:6px 0}
+.cmp{border-top:1px solid var(--line);background:#0b1220;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.cmp .in{max-width:820px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.cmp textarea{flex:1;min-height:42px;max-height:140px;resize:none;border-radius:20px;padding:10px 14px}
+.cmp .send{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.files .f{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.files .f span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}.tot div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}.tot small{color:var(--muted);display:block;font-size:12px}.tot b{font-size:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pics{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pics div{position:relative}.pics img{width:90px;height:56px;object-fit:cover;border-radius:8px}.pics button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--bad);color:#fff;cursor:pointer;font-size:12px}
+.mg{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mg img,.mg .ph{width:70px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#0b1222;display:grid;place-items:center}
+.mg .t{flex:1;min-width:0}.mg b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg small{color:var(--muted);font-size:12.5px}
+.stars button{background:none;border:0;font-size:26px;cursor:pointer;color:#475569;padding:0 2px}.stars button.on{color:var(--gold)}
+.steps{display:flex;gap:4px;margin:10px 0}.steps div{flex:1;height:6px;border-radius:4px;background:#1e293b}.steps div.on{background:var(--ok)}
+</style>
+</head>
+<body>
+<header class="dvbar"><div class="in">
+  <a class="brand" href="/ecosystem/"><img src="/ecosystem/logo.svg" alt="NUMN" style="width:auto;height:22px;border-radius:0"><span><small>Freelance</small></span></a>
+  <nav><a href="/ecosystem/">Ecosystem</a><a href="/feed/">Social</a><a href="/chat/">Chat</a><a href="/groups/">Groups</a><a href="/market/">Market</a><a class="on" href="/freelance/">Freelance</a><a href="/academy/">Academy</a><a href="/card/">Card</a><a href="/pets/">Pets</a><a href="/mine/">Mine</a></nav>
+  <div class="sp"></div>
+  <button id="walletBtn">Connect wallet</button>
+</div></header>
+
+<div class="wrap">
+  <div class="hero"><h1>💼 NUMN Freelance</h1><p>Hire skilled people or sell your skills. Chat first, agree, then order — the NUMN waits safely until the work is accepted.</p>
+    <div class="row"><button class="btn pri" id="heroSell">＋ Create a gig</button><button class="btn" id="heroBrowse">🔎 Find a freelancer</button><button class="btn" id="heroJob">📋 Post a job</button></div></div>
+  <div class="tabs" id="tabs">
+    <button class="btn on" data-t="browse">🔎 Browse</button><button class="btn" data-t="jobs">📋 Jobs</button><button class="btn" data-t="chats">💬 Messages <span class="cnt" id="unN" hidden></span></button>
+    <button class="btn" data-t="buying">🛒 Buying</button><button class="btn" data-t="selling">💼 Selling</button><button class="btn" data-t="gigs">🧩 My gigs</button><button class="btn" data-t="team" hidden>🛡 Team</button>
+  </div>
+  <div id="view"></div>
+</div>
+
+<div id="cv">
+  <div class="ch"><button class="ib" id="cBack">←</button><div class="av" id="cAv" style="width:38px;height:38px"></div><div class="t"><b id="cName"></b><small id="cSub"></small></div><button class="btn sm pri" id="cOffer" hidden>📝 Offer</button></div>
+  <div class="gbar" id="cGig" hidden></div>
+  <div id="ml"></div>
+  <div class="cmp"><div class="in"><textarea class="inp" id="cT" rows="1" maxlength="3000" placeholder="Write a message…"></textarea><button class="send" id="cS">➤</button></div></div>
+</div>
+
+<div class="modal" id="mG"><div class="box wide" id="gBox"></div></div>
+<div class="modal" id="mO"><div class="box" id="oBox"></div></div>
+<div class="modal" id="mF"><div class="box" id="fBox"></div></div>
+
+<script src="/card/vendor/qrgen.js"></script>
+<script src="/games/sg-core.js?v=a8899207"></script>
+<script src="/chat/avatar.js?v=a8899207"></script>
+<script src="/chat/bell.js?v=a8899207"></script>
+<script>
+(function(){
+var API = "/api/shop/drops/fl/", $ = function(id){ return document.getElementById(id); }, esc = DV.esc;
+var META = null, TAB = "browse", Q = {q: "", cat: "", sort: "new", page: 1, seller: ""}, CHAT = null, ctimer = null;
+var STATUS = {pending: "Waiting for payment", active: "In progress", revision: "Revision", delivered: "Delivered", completed: "Completed", cancelled: "Cancelled", refunded: "Refunded", disputed: "Problem — team is checking"};
+function usd(v){ return "$" + Number(v || 0).toLocaleString("en-US", {minimumFractionDigits: 0, maximumFractionDigits: 2}); }
+function show(id, t, k){ var e = $(id); if (e){ e.className = "msg " + (k || ""); e.innerHTML = t || ""; } }
+function modal(id, on){ $(id).classList[on ? "add" : "remove"]("show"); }
+document.querySelectorAll(".modal").forEach(function(m){ m.addEventListener("click", function(e){ if (e.target === m) modal(m.id, false); }); });
+function signed(){ return !!(DV.auth.token && (!DV.wallet || DV.auth.wallet === DV.wallet)); }
+async function needSign(){ if (signed()) return true; try { await DV.signIn(); return true; } catch(e){ DV.alert(DV.errText(e)); return false; } }
+function color(w){ var h = 0; for (var i = 2; i < 12; i++) h = (h * 31 + w.charCodeAt(i)) % 360; return "hsl(" + h + ",50%,42%)"; }
+function av(u, big){ return '<div class="av" style="background:' + color(u.wallet) + (big ? ";width:44px;height:44px;font-size:17px" : "") + '">' + ((window.SCAvatar && SCAvatar.inner(u)) || esc((u.name || u.username || u.wallet.slice(2)).charAt(0).toUpperCase())) + "</div>"; }
+function stars(r, n){ return r ? "⭐ " + r + (n != null ? " (" + n + ")" : "") : "New"; }
+function who(u){ return '<div class="who">' + av(u) + "<div><b>" + esc(u.label) + "</b>" + (u.tick ? ' <span class="tick">✔</span>' : "") + (u.level ? '<div class="lv">' + esc(u.level) + "</div>" : "") + "</div></div>"; }
+
+function go(t){ TAB = t; if (t !== "chats" && CHAT) closeChat(); document.querySelectorAll("#tabs [data-t]").forEach(function(b){ b.classList.toggle("on", b.dataset.t === t); }); ({browse: viewBrowse, jobs: viewJobs, chats: viewChats, buying: function(){ viewOrders("buyer"); }, selling: function(){ viewOrders("seller"); }, gigs: viewGigs, team: viewTeam})[t](); }
+document.querySelectorAll("#tabs [data-t]").forEach(function(b){ b.onclick = function(){ go(b.dataset.t); }; });
+$("heroSell").onclick = async function(){ if (await needSign()) gigForm(null); };
+$("heroBrowse").onclick = function(){ go("browse"); $("q") && $("q").focus(); };
+$("heroJob").onclick = async function(){ if (await needSign()) jobForm(); };
+function needIn(fn){ $("view").innerHTML = '<p class="empty">Connect your wallet first.<br><br><button class="btn pri" id="sg">Connect wallet</button></p>'; $("sg").onclick = async function(){ if (await needSign()) fn(); }; }
+
+/* ---------------- browse ---------------- */
+function viewBrowse(){
+  $("view").innerHTML = '<div class="row"><input class="inp" id="q" placeholder="What do you need? e.g. logo, translation, website" style="flex:1;min-width:200px" value="' + esc(Q.q) + '"><select class="inp" id="sort" style="width:auto"><option value="new">Recommended</option><option value="top">Top rated</option><option value="cheap">Price: low to high</option><option value="dear">Price: high to low</option></select></div>' +
+    '<div class="chips" id="cats"></div><div id="sHead"></div><div class="grid" id="grid"><p class="empty">Loading…</p></div><div style="text-align:center;margin-top:12px" id="more"></div>';
+  $("sort").value = Q.sort;
+  $("cats").innerHTML = '<button data-c="" class="' + (Q.cat ? "" : "on") + '">All</button>' + META.cats.map(function(c){ return '<button data-c="' + c.key + '" class="' + (Q.cat === c.key ? "on" : "") + '">' + esc(c.name) + "</button>"; }).join("");
+  $("cats").onclick = function(e){ var b = e.target.closest("[data-c]"); if (!b) return; Q.cat = b.dataset.c; Q.page = 1; viewBrowse(); };
+  var t; $("q").oninput = function(){ clearTimeout(t); var me = this; t = setTimeout(function(){ Q.q = me.value.trim(); Q.page = 1; load(false); }, 350); };
+  $("sort").onchange = function(){ Q.sort = this.value; Q.page = 1; load(false); };
+  load(false);
+}
+async function load(append){
+  try { var d = await DV.api(API + "gigs?q=" + encodeURIComponent(Q.q) + "&cat=" + Q.cat + "&sort=" + Q.sort + "&page=" + Q.page + (Q.seller ? "&seller=" + Q.seller : "")); } catch(e){ if (!$("grid")) return; $("grid").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  if (!$("grid")) return;
+  if (d.seller){ var s = d.seller; $("sHead").innerHTML = '<div class="card row">' + av(s, true) + '<div style="flex:1"><b style="font-size:17px">' + esc(s.label) + "</b>" + (s.tick ? ' <span class="tick">✔</span>' : "") + '<div class="kv">' + esc(s.level) + " · " + stars(s.rating, s.reviews) + " · " + s.done + ' orders done</div></div><button class="btn sm" id="allG">← All gigs</button></div>'; $("allG").onclick = function(){ Q.seller = ""; viewBrowse(); }; } else $("sHead").innerHTML = "";
+  var h = d.gigs.map(gcard).join("");
+  if (append) $("grid").insertAdjacentHTML("beforeend", h); else $("grid").innerHTML = h || '<p class="empty">No gigs found yet.<br><br><button class="btn pri" onclick="document.getElementById(\'heroSell\').click()">＋ Create the first gig</button></p>';
+  $("grid").querySelectorAll("[data-g]").forEach(function(el){ el.onclick = function(){ openGig(+el.dataset.g); }; });
+  $("more").innerHTML = d.more ? '<button class="btn" id="mB">Show more</button>' : ""; if (d.more) $("mB").onclick = function(){ Q.page++; load(true); };
+}
+function gcard(g){ var im = g.images[0];
+  return '<div class="gc" data-g="' + g.id + '">' + (g.boosted ? '<span class="badge">🚀 Featured</span>' : "") + '<div class="im" style="' + (im ? "background-image:url('" + esc(im) + "')" : "") + '">' + (im ? "" : "💼") + '</div><div class="t">' + who(g.seller) + "<b>" + esc(g.title) + '</b><div class="ft"><span>' + stars(g.rating, g.reviews) + "</span><span>From <b>" + usd(g.price) + "</b></span></div></div></div>"; }
+
+async function openGig(id){
+  try { var d = await DV.api(API + "gigs/" + id); } catch(e){ DV.alert(e.message); return; }
+  var g = d.gig, s = g.seller;
+  $("gBox").innerHTML = '<button class="btn sm xb" data-x>✕</button><div class="gv"><div><h3 style="margin-top:0">' + esc(g.title) + '</h3><div class="gim" id="gIm"></div><div class="thumbs" id="gTh">' + (g.images.length > 1 ? g.images.map(function(x){ return '<img src="' + esc(x) + '">'; }).join("") : "") + "</div>" +
+    '<h4>About this gig</h4><div style="white-space:pre-wrap;font-size:14.5px;line-height:1.55">' + esc(g.descr) + "</div><h4>Reviews</h4>" +
+    (g.reviews_list.map(function(r){ return '<div class="card" style="padding:10px"><b>' + "⭐".repeat(r.rating) + "</b> " + esc(r.text || "") + '<div class="kv" style="font-size:12px">' + esc(r.who) + " · " + new Date(r.at).toLocaleDateString() + "</div></div>"; }).join("") || '<p class="kv">No reviews yet.</p>') + "</div>" +
+    '<div><div class="side">' + (g.packages.length ? '<div class="tabs" id="gPk" style="margin:0 0 8px">' + g.packages.map(function(k, i){ return '<button class="btn sm' + (i ? "" : " on") + '" data-pk="' + i + '">' + esc(k.name) + "</button>"; }).join("") + "</div>" : "") +
+    '<div id="gPx"></div><div class="kv">💳 Paid in NUMN, held safely until you accept the work.</div>' +
+    (d.mine ? '<div class="row" style="margin-top:10px"><button class="btn pri" id="gEd">✏️ Edit</button><button class="btn gold" id="gBo">🚀 Boost $' + esc(META.boost_usd) + "</button></div>" :
+      '<label>What do you need? (you can attach files after paying)</label><textarea class="inp" id="gReq" rows="3" placeholder="Tell the freelancer what you want…"></textarea><button class="btn pri" id="gOrd" style="width:100%;margin-top:8px">⚡ Order now — ' + usd(g.price) + '</button><button class="btn" id="gCt" style="width:100%;margin-top:8px">💬 Contact the freelancer first</button>') +
+    '<div class="msg" id="gMsg"></div></div><div class="side" style="margin-top:10px;cursor:pointer" id="gS"><div class="row">' + av(s, true) + '<div style="flex:1"><b>' + esc(s.label) + "</b>" + (s.tick ? ' <span class="tick">✔</span>' : "") + '<div class="lv">' + esc(s.level) + "</div>" + (s.title ? '<div style="font-size:13.5px">' + esc(s.title) + "</div>" : "") + '<div class="kv">' + stars(s.rating, s.reviews) + " · " + s.done + " orders done" + (s.on_time != null ? " · ⏱ " + s.on_time + "% on time" : "") + (s.country ? " · 📍 " + esc(s.country) : "") + "</div></div></div>" +
+    (s.bio ? '<div style="font-size:13.5px;white-space:pre-wrap;margin-top:8px">' + esc(s.bio) + "</div>" : "") + (s.skills ? '<div class="kv" style="font-size:12.5px">🛠 ' + esc(s.skills) + "</div>" : "") + (s.languages ? '<div class="kv" style="font-size:12.5px">🗣 ' + esc(s.languages) + "</div>" : "") + "</div>" +
+    (g.more.length ? '<h4>More from ' + esc(s.label) + "</h4>" + g.more.map(function(x){ return '<div class="mg" data-mg="' + x.id + '" style="cursor:pointer">' + (x.images[0] ? '<img src="' + esc(x.images[0]) + '">' : '<div class="ph">💼</div>') + '<div class="t"><b>' + esc(x.title) + "</b><small>" + usd(x.price) + "</small></div></div>"; }).join("") : "") + "</div></div>";
+  var PK = g.packages.length ? 0 : -1;
+  function pk(i){ PK = i; var k = i >= 0 ? g.packages[i] : {price: g.price, days: g.days, revisions: g.revisions, desc: ""};
+    $("gPx").innerHTML = '<div style="font-size:28px;font-weight:900">' + usd(k.price) + "</div>" + (k.desc ? '<div style="font-size:14px;margin:4px 0">' + esc(k.desc) + "</div>" : "") + '<div class="kv">⏱ <b>' + k.days + "-day</b> delivery · 🔁 <b>" + k.revisions + "</b> revision" + (k.revisions === 1 ? "" : "s") + "</div>";
+    if ($("gOrd")) $("gOrd").textContent = "⚡ Order now — " + usd(k.price);
+    if ($("gPk")) $("gPk").querySelectorAll("[data-pk]").forEach(function(b){ b.classList.toggle("on", +b.dataset.pk === i); }); }
+  if ($("gPk")) $("gPk").onclick = function(e){ var b = e.target.closest("[data-pk]"); if (b) pk(+b.dataset.pk); };
+  pk(PK);
+  function pic(i){ var s2 = g.images[i]; $("gIm").style.backgroundImage = s2 ? "url('" + s2 + "')" : ""; $("gIm").textContent = s2 ? "" : "💼"; }
+  pic(0); $("gTh").querySelectorAll("img").forEach(function(x, k){ x.onclick = function(){ pic(k); }; });
+  $("gBox").querySelector("[data-x]").onclick = function(){ modal("mG", false); };
+  $("gS").onclick = function(){ modal("mG", false); Q.seller = s.wallet; Q.page = 1; go("browse"); };
+  $("gBox").querySelectorAll("[data-mg]").forEach(function(x){ x.onclick = function(){ openGig(+x.dataset.mg); }; });
+  if (d.mine){ $("gEd").onclick = function(){ modal("mG", false); gigForm(g); }; $("gBo").onclick = function(){ boost(g); }; return modal("mG", true); }
+  $("gCt").onclick = async function(){ if (!(await needSign())) return; var t = prompt("Your first message to " + s.label + ":", "Hi! I'm interested in \"" + g.title + "\". "); if (!t) return;
+    try { var r = await DV.api(API + "chats", {method: "POST", body: {gig: g.id, body: t}}); modal("mG", false); go("chats"); openChat(r.chat.id); } catch(e){ show("gMsg", esc(e.message), "err"); } };
+  $("gOrd").onclick = async function(){ if (!(await needSign())) return; var code = null, req = $("gReq").value; modal("mG", false);
+    DV.pay.open({title: "💼 " + g.title, note: "Your NUMN waits safely and goes to the freelancer when you accept the work. If you don't answer for " + META.auto_done_days + " days after the delivery, the freelancer can collect it.",
+      intent: async function(){ var r = await DV.api(API + "orders", {method: "POST", body: {gig: g.id, requirements: req, package: PK >= 0 ? g.packages[PK].tier : ""}}); code = r.order.code; return r.pay; },
+      onPaid: function(){ go("buying"); if (code) setTimeout(function(){ openOrder(code); }, 800); }}); };
+  modal("mG", true);
+}
+function boost(g){ DV.pay.open({title: "🚀 Boost your gig", note: "Your gig shows first with a Featured badge for " + META.boost_days + " days.", intent: function(){ return DV.api(API + "gigs/" + g.id, {method: "POST", body: {action: "boost"}}); }, onPaid: function(){ if (TAB === "gigs") viewGigs(); }}); }
+
+/* ---------------- my gigs ---------------- */
+async function viewGigs(){
+  if (!signed()) return needIn(viewGigs);
+  try { var d = await DV.api(API + "gigs?seller=me"); } catch(e){ $("view").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  $("view").innerHTML = '<div class="row" style="margin-bottom:8px"><button class="btn pri" id="nG">＋ New gig</button><button class="btn" id="eP">👤 My freelancer profile</button></div>' + (d.gigs.map(function(g){ return '<div class="mg">' + (g.images[0] ? '<img src="' + esc(g.images[0]) + '">' : '<div class="ph">💼</div>') + '<div class="t"><b>' + esc(g.title) + "</b><small>" + usd(g.price) + " · " + g.orders + " orders · " + stars(g.rating, g.reviews) + (g.active ? "" : " · paused") + (g.boosted ? " · 🚀 until " + new Date(g.boosted_until * 1000).toLocaleDateString() : "") + '</small></div><button class="btn sm" data-v="' + g.id + '">View</button><button class="btn sm" data-e="' + g.id + '">Edit</button><button class="btn sm gold" data-b="' + g.id + '">🚀</button></div>'; }).join("") || '<p class="empty">You have no gigs yet. A gig is a service you sell, like “I will design your logo”.</p>');
+  $("nG").onclick = function(){ gigForm(null); };
+  $("eP").onclick = profileForm;
+  var by = {}; d.gigs.forEach(function(g){ by[g.id] = g; });
+  $("view").querySelectorAll("[data-v]").forEach(function(b){ b.onclick = function(){ openGig(+b.dataset.v); }; });
+  $("view").querySelectorAll("[data-e]").forEach(function(b){ b.onclick = async function(){ var r = await DV.api(API + "gigs/" + b.dataset.e); gigForm(r.gig); }; });
+  $("view").querySelectorAll("[data-b]").forEach(function(b){ b.onclick = function(){ boost(by[b.dataset.b]); }; });
+}
+function gigForm(g){
+  var e = g || {days: 3, revisions: 1, images: [], active: true};
+  $("fBox").innerHTML = '<button class="btn sm xb" data-x>✕</button><h3>' + (g ? "✏️ Edit gig" : "＋ New gig") + '</h3><label>Title — start with “I will…”</label><input class="inp" id="fT" maxlength="100" value="' + esc(e.title || "") + '" placeholder="I will design a modern logo for your business">' +
+    '<label>Category</label><select class="inp" id="fC">' + META.cats.map(function(c){ return '<option value="' + c.key + '">' + esc(c.name) + "</option>"; }).join("") + "</select>" +
+    '<div class="grid3"><div><label>Price (USD)</label><input class="inp" id="fP" inputmode="decimal" value="' + esc(e.price || "") + '"></div><div><label>Delivery days</label><input class="inp" id="fD" type="number" min="1" value="' + e.days + '"></div><div><label>Revisions</label><input class="inp" id="fR" type="number" min="0" value="' + e.revisions + '"></div></div>' +
+    '<label>Describe your service</label><textarea class="inp" id="fDe" rows="6" maxlength="4000">' + esc(e.descr || "") + "</textarea>" +
+    '<details' + (e.packages && e.packages.length ? " open" : "") + '><summary style="cursor:pointer;margin-top:10px">📦 Packages (optional) — Basic / Standard / Premium</summary>' + [["basic", "Basic"], ["standard", "Standard"], ["premium", "Premium"]].map(function(t){
+      var k = (e.packages || []).find(function(x){ return x.tier === t[0]; }) || {};
+      return '<div class="card" style="padding:10px;margin-top:8px" data-pkg="' + t[0] + '"><b>' + t[1] + '</b><div class="grid3"><input class="inp" data-k="name" placeholder="Name" value="' + esc(k.name || "") + '"><input class="inp" data-k="price" placeholder="Price $" value="' + esc(k.price || "") + '"><input class="inp" data-k="days" type="number" placeholder="Days" value="' + (k.days || "") + '"></div><div class="grid3" style="margin-top:6px"><input class="inp" data-k="revisions" type="number" placeholder="Revisions" value="' + (k.revisions != null ? k.revisions : "") + '"><input class="inp" data-k="desc" placeholder="What is included" style="grid-column:span 2" value="' + esc(k.desc || "") + '"></div></div>'; }).join("") +
+    '<p class="kv" style="font-size:12.5px">Leave a package empty to skip it. With packages, buyers pick one when they order.</p></details>' +
+    '<p class="kv" style="font-size:12.5px">No emails, phone numbers or other apps — buyers contact you through NUMN so payments stay protected.</p>' +
+    '<label>Pictures (up to 3)</label><div class="pics">' + e.images.map(function(s){ return '<div><img src="' + esc(s) + '"><button data-ri="' + esc(s) + '">✕</button></div>'; }).join("") + '</div><input type="file" id="fI" accept="image/*" multiple class="inp" style="margin-top:6px">' +
+    (g ? '<div class="row" style="margin-top:8px"><label style="margin:0;display:flex;gap:6px;color:var(--ink)"><input type="checkbox" id="fA"' + (e.active ? " checked" : "") + "> Active (shown to buyers)</label></div>" : "") +
+    (g ? "" : '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="shF"> Also post it on NumnSocial</label>') + '<div class="msg" id="fMsg"></div><div class="row" style="margin-top:12px">' + (g ? '<button class="btn red" id="fDel">Delete</button>' : "") + '<span style="flex:1"></span><button class="btn pri" id="fGo">' + (g ? "Save" : "Publish gig") + "</button></div>";
+  $("fC").value = e.cat || "other";
+  $("fBox").querySelector("[data-x]").onclick = function(){ modal("mF", false); };
+  $("fBox").querySelectorAll("[data-ri]").forEach(function(b){ b.onclick = async function(){ await DV.api(API + "gigs/" + g.id, {method: "POST", body: {action: "remove_image", image: b.dataset.ri}}); b.parentNode.remove(); }; });
+  if (g) $("fDel").onclick = async function(){ if (!(await DV.confirm("Delete this gig?", {ok: "Delete"}))) return; await DV.api(API + "gigs/" + g.id, {method: "POST", body: {action: "delete"}}); modal("mF", false); viewGigs(); };
+  $("fGo").onclick = async function(){ var fd = new FormData(); if ($("shF") && $("shF").checked) fd.append("share", 1); fd.append("title", $("fT").value); fd.append("cat", $("fC").value); fd.append("price", $("fP").value); fd.append("days", $("fD").value); fd.append("revisions", $("fR").value); fd.append("descr", $("fDe").value);
+    if (g) fd.append("active", $("fA").checked ? 1 : 0); [].forEach.call($("fI").files, function(f){ fd.append("image", f); });
+    fd.append("packages", JSON.stringify([].map.call($("fBox").querySelectorAll("[data-pkg]"), function(el){ var o = {tier: el.dataset.pkg}; el.querySelectorAll("[data-k]").forEach(function(i){ o[i.dataset.k] = i.value; }); return o; })));
+    this.disabled = true; try { await DV.api(g ? API + "gigs/" + g.id : API + "gigs", {method: "POST", body: fd}); modal("mF", false); go("gigs"); } catch(x){ show("fMsg", esc(x.message), "err"); } this.disabled = false; };
+  modal("mF", true);
+}
+
+/* ---------------- profile ---------------- */
+async function profileForm(){
+  var p = (await DV.api(API + "profile")).profile;
+  $("fBox").innerHTML = '<button class="btn sm xb" data-x>✕</button><h3>👤 My freelancer profile</h3><label>Your title</label><input class="inp" id="pT" maxlength="150" value="' + esc(p.title) + '" placeholder="e.g. Logo designer, Hausa translator">' +
+    '<label>Skills (comma separated)</label><input class="inp" id="pS" maxlength="300" value="' + esc(p.skills) + '"><div class="grid3"><div style="grid-column:span 1"><label>Country</label><input class="inp" id="pC" value="' + esc(p.country) + '"></div><div style="grid-column:span 2"><label>Languages</label><input class="inp" id="pL" value="' + esc(p.languages) + '"></div></div>' +
+    '<label>About you</label><textarea class="inp" id="pB" rows="5" maxlength="3000">' + esc(p.bio) + '</textarea><div class="kv">' + esc(p.level) + " · " + stars(p.rating, p.reviews) + " · " + p.done + " orders" + (p.on_time != null ? " · " + p.on_time + "% on time" : "") + (p.cancel != null ? " · " + p.cancel + "% cancelled by you" : "") + '</div><div class="msg" id="pMsg"></div><button class="btn pri" id="pGo" style="width:100%;margin-top:10px">Save</button>';
+  $("fBox").querySelector("[data-x]").onclick = function(){ modal("mF", false); };
+  $("pGo").onclick = async function(){ try { await DV.api(API + "profile", {method: "POST", body: {title: $("pT").value, skills: $("pS").value, country: $("pC").value, languages: $("pL").value, bio: $("pB").value}}); show("pMsg", "✅ Saved", "ok"); } catch(e){ show("pMsg", esc(e.message), "err"); } };
+  modal("mF", true);
+}
+
+/* ---------------- jobs (clients post, freelancers send proposals) ---------------- */
+var JQ = {q: "", cat: "", f: ""};
+async function viewJobs(){
+  var v = $("view");
+  v.innerHTML = '<div class="row"><input class="inp" id="jq" placeholder="Search jobs…" style="flex:1;min-width:180px" value="' + esc(JQ.q) + '"><button class="btn pri" id="pJ">＋ Post a job</button></div>' +
+    '<div class="chips" id="jf"><button data-f="" class="' + (JQ.f ? "" : "on") + '">🟢 Open jobs</button><button data-f="mine" class="' + (JQ.f === "mine" ? "on" : "") + '">📋 Jobs I posted</button><button data-f="applied" class="' + (JQ.f === "applied" ? "on" : "") + '">📨 My proposals</button></div><div id="jl"><p class="empty">Loading…</p></div>';
+  $("pJ").onclick = async function(){ if (await needSign()) jobForm(); };
+  $("jf").onclick = async function(e){ var b = e.target.closest("[data-f]"); if (!b) return; if (b.dataset.f && !(await needSign())) return; JQ.f = b.dataset.f; viewJobs(); };
+  var t; $("jq").oninput = function(){ clearTimeout(t); var me = this; t = setTimeout(function(){ JQ.q = me.value.trim(); listJobs(); }, 350); };
+  listJobs();
+}
+async function listJobs(){
+  try { var d = await DV.api(API + "jobs?q=" + encodeURIComponent(JQ.q) + (JQ.f ? "&" + JQ.f + "=1" : "")); } catch(e){ if ($("jl")) $("jl").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  if (!$("jl")) return;
+  $("jl").innerHTML = d.jobs.map(function(j){ return '<div class="oc" data-j="' + j.id + '"><div class="t"><b>' + esc(j.title) + "</b><small>" + esc(j.cat_name) + " · " + usd(j.budget_min) + (j.budget_max !== j.budget_min ? "–" + usd(j.budget_max) : "") + " · " + j.days + " days · " + j.proposals + " proposal" + (j.proposals === 1 ? "" : "s") + "</small><small>" + esc(j.descr) + '</small></div><span class="st ' + (j.status === "open" ? "active" : j.status === "awarded" ? "completed" : "cancelled") + '">' + esc(j.status) + "</span></div>"; }).join("") || '<p class="empty">No jobs here yet.</p>';
+  $("jl").querySelectorAll("[data-j]").forEach(function(el){ el.onclick = function(){ openJob(+el.dataset.j); }; });
+}
+function jobForm(){
+  $("fBox").innerHTML = '<button class="btn sm xb" data-x>✕</button><h3>📋 Post a job</h3><p class="kv">Freelancers send you proposals. Pick one, pay in NUMN — it waits safely until you accept the work.</p><label>What do you need?</label><input class="inp" id="jT" maxlength="150" placeholder="e.g. Need a logo for my bakery">' +
+    '<label>Category</label><select class="inp" id="jC">' + META.cats.map(function(c){ return '<option value="' + c.key + '">' + esc(c.name) + "</option>"; }).join("") + '</select><label>Details</label><textarea class="inp" id="jD" rows="5" maxlength="4000"></textarea>' +
+    '<div class="grid3"><div><label>Budget from $</label><input class="inp" id="jL" inputmode="decimal"></div><div><label>to $</label><input class="inp" id="jH" inputmode="decimal"></div><div><label>Days</label><input class="inp" id="jDy" type="number" value="7"></div></div><div class="msg" id="jMsg"></div><button class="btn pri" id="jGo" style="width:100%;margin-top:10px">Post the job</button>';
+  $("fBox").querySelector("[data-x]").onclick = function(){ modal("mF", false); };
+  $("jGo").onclick = async function(){ try { var r = await DV.api(API + "jobs", {method: "POST", body: {title: $("jT").value, cat: $("jC").value, descr: $("jD").value, budget_min: $("jL").value, budget_max: $("jH").value, days: $("jDy").value}}); modal("mF", false); JQ.f = "mine"; go("jobs"); openJob(r.job.id); } catch(e){ show("jMsg", esc(e.message), "err"); } };
+  modal("mF", true);
+}
+async function openJob(id){
+  try { var j = (await DV.api(API + "jobs/" + id)).job; } catch(e){ DV.alert(e.message); return; }
+  var h = '<button class="btn sm xb" data-x>✕</button><h3>' + esc(j.title) + '</h3><div class="kv">' + esc(j.cat_name) + " · budget <b>" + usd(j.budget_min) + (j.budget_max !== j.budget_min ? "–" + usd(j.budget_max) : "") + "</b> · " + j.days + " days · by " + esc(j.client.label) + ' · <span class="st">' + esc(j.status) + '</span></div><div style="white-space:pre-wrap;font-size:14.5px;margin:10px 0">' + esc(j.descr) + "</div>";
+  if (j.mine){
+    h += "<h4>📨 Proposals (" + (j.props || []).length + ")</h4>" + ((j.props || []).map(function(p){ var f = p.freelancer;
+      return '<div class="card" style="padding:12px"><div class="row">' + av(f) + '<div style="flex:1"><b>' + esc(f.label) + "</b>" + (f.tick ? ' <span class="tick">✔</span>' : "") + '<div class="kv" style="font-size:12.5px">' + esc(f.level) + (f.title ? " · " + esc(f.title) : "") + " · " + stars(f.rating, f.reviews) + (f.on_time != null ? " · " + f.on_time + "% on time" : "") + '</div></div><b style="font-size:18px">' + usd(p.price) + '</b></div><div class="kv">⏱ ' + p.days + ' days</div><div style="white-space:pre-wrap;font-size:14px;margin:6px 0">' + esc(p.cover) + "</div>" +
+        (p.status === "pending" && j.status === "open" ? '<div class="row"><button class="btn pri sm" data-acc="' + p.id + '">✅ Hire & pay</button><button class="btn sm red" data-rej="' + p.id + '">Decline</button><a class="btn sm" href="#" data-ct="' + esc(f.wallet) + '">💬 Message</a></div>' : '<span class="st">' + esc(p.status) + "</span>" + (p.order ? ' <a href="#" data-oo="' + p.order + '">Order ' + p.order + " →</a>" : "")) + "</div>"; }).join("") || '<p class="kv">No proposals yet — they will show here.</p>') +
+      (j.status === "open" ? '<button class="btn red sm" id="jClose">Close this job</button>' : "");
+  } else if (j.status === "open" || j.my_prop){
+    var p = j.my_prop;
+    h += p && p.status !== "withdrawn" ? '<div class="card"><b>📨 Your proposal</b> <span class="st">' + esc(p.status) + '</span><div class="kv">' + usd(p.price) + " · " + p.days + ' days</div><div style="white-space:pre-wrap;font-size:14px">' + esc(p.cover) + "</div>" + (p.status === "pending" ? '<button class="btn sm red" id="jWd" style="margin-top:6px">Withdraw</button>' : "") + (p.order ? ' <a href="#" data-oo="' + p.order + '">Order ' + p.order + " →</a>" : "") + "</div>" : "";
+    if (j.status === "open" && (!p || p.status === "pending" || p.status === "withdrawn")) h += "<h4>" + (p && p.status === "pending" ? "✏️ Update your proposal" : "📨 Send a proposal") + '</h4><div class="grid3"><div><label>Your price $</label><input class="inp" id="pP" inputmode="decimal" value="' + esc(p ? p.price : "") + '"></div><div><label>Days</label><input class="inp" id="pD" type="number" value="' + (p ? p.days : j.days) + '"></div></div><label>Cover letter — why you?</label><textarea class="inp" id="pCv" rows="5" maxlength="3000">' + esc(p ? p.cover : "") + '</textarea><button class="btn pri" id="pGo" style="width:100%;margin-top:8px">Send proposal</button>';
+  }
+  $("oBox").innerHTML = h + '<div class="msg" id="jM"></div>';
+  var B = $("oBox"); B.querySelector("[data-x]").onclick = function(){ modal("mO", false); };
+  async function act(b){ try { var r = await DV.api(API + "jobs/" + j.id, {method: "POST", body: b}); openJob(j.id); return r; } catch(e){ show("jM", esc(e.message), "err"); } }
+  B.querySelectorAll("[data-oo]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); openOrder(a.dataset.oo); }; });
+  B.querySelectorAll("[data-rej]").forEach(function(b){ b.onclick = function(){ act({action: "reject", prop: +b.dataset.rej}); }; });
+  B.querySelectorAll("[data-ct]").forEach(function(a){ a.onclick = async function(e){ e.preventDefault(); var t = prompt("Message to the freelancer:", "Hi! About your proposal on \"" + j.title + "\": "); if (!t) return; try { var r = await DV.api(API + "chats", {method: "POST", body: {to: a.dataset.ct, body: t}}); modal("mO", false); go("chats"); openChat(r.chat.id); } catch(x){ show("jM", esc(x.message), "err"); } }; });
+  B.querySelectorAll("[data-acc]").forEach(function(b){ b.onclick = function(){ var pid = +b.dataset.acc, code = null; modal("mO", false);
+    DV.pay.open({title: "✅ Hire for: " + j.title, note: "Your NUMN waits safely until you accept the delivered work.", intent: async function(){ var r = await DV.api(API + "jobs/" + j.id, {method: "POST", body: {action: "accept", prop: pid}}); code = r.order.code; return r.pay; },
+      onPaid: function(){ go("buying"); if (code) setTimeout(function(){ openOrder(code); }, 800); }}); }; });
+  var c = $("jClose"); if (c) c.onclick = async function(){ if (await DV.confirm("Close this job? No more proposals will come.", {ok: "Close"})) act({action: "close"}); };
+  var w = $("jWd"); if (w) w.onclick = function(){ act({action: "withdraw"}); };
+  var g = $("pGo"); if (g) g.onclick = async function(){ if (!(await needSign())) return; act({action: "propose", price: $("pP").value, days: $("pD").value, cover: $("pCv").value}); };
+  modal("mO", true);
+}
+
+/* ---------------- chats ---------------- */
+async function viewChats(){
+  if (!signed()) return needIn(viewChats);
+  try { var d = await DV.api(API + "chats"); } catch(e){ $("view").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  $("view").innerHTML = d.chats.map(function(c){ return '<div class="oc" data-c="' + c.id + '">' + av(c.other, true) + '<div class="t"><b>' + esc(c.other.label) + ' <span class="kv" style="font-size:11.5px">· ' + (c.i_am === "buyer" ? "freelancer" : "client") + "</span></b><small>" + (c.gig ? "💼 " + esc(c.gig.title) + " · " : "") + esc(c.last) + "</small></div>" + (c.unread ? '<span class="un">' + c.unread + "</span>" : "") + "</div>"; }).join("") || '<p class="empty">No messages yet. Open a gig and press “Contact the freelancer”.</p>';
+  $("view").querySelectorAll("[data-c]").forEach(function(el){ el.onclick = function(){ openChat(+el.dataset.c); }; });
+}
+async function openChat(id, push){
+  try { var d = await DV.api(API + "chats/" + id); } catch(e){ DV.alert(e.message); return; }
+  CHAT = d.chat; $("cv").classList.add("on"); document.body.style.overflow = "hidden";
+  if (push !== false) history.pushState({flc: id}, "", "/freelance/?c=" + id);
+  paintChat(true);
+  clearInterval(ctimer); ctimer = setInterval(async function(){ if (document.hidden || !CHAT) return; try { var r = await DV.api(API + "chats/" + CHAT.id); var n = r.chat.messages.length !== CHAT.messages.length || JSON.stringify(r.chat.messages.slice(-3)) !== JSON.stringify(CHAT.messages.slice(-3)); CHAT = r.chat; if (n) paintChat(false); } catch(e){} }, 4000);
+}
+function closeChat(){ CHAT = null; clearInterval(ctimer); $("cv").classList.remove("on"); document.body.style.overflow = ""; if (TAB === "chats") viewChats(); }
+$("cBack").onclick = function(){ if (history.state && history.state.flc) history.back(); else closeChat(); };
+addEventListener("popstate", function(e){ if (e.state && e.state.flc){ if (!CHAT) openChat(e.state.flc, false); } else if (CHAT) closeChat(); });
+function paintChat(scroll){
+  var c = CHAT, o = c.other, ml = $("ml"), atB = ml.scrollHeight - ml.scrollTop - ml.clientHeight < 80;
+  $("cAv").outerHTML = '<div id="cAv">' + av(o, true) + "</div>"; $("cName").textContent = o.label; $("cSub").textContent = c.i_am === "buyer" ? (o.level || "") + (o.rating ? " · ⭐ " + o.rating : "") : "Client";
+  $("cOffer").hidden = c.i_am !== "seller";
+  $("cGig").hidden = !c.gig; if (c.gig) $("cGig").innerHTML = (c.gig.image ? '<img src="' + esc(c.gig.image) + '">' : "💼") + '<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.gig.title) + "</span><b>" + usd(c.gig.price) + "</b>";
+  ml.innerHTML = '<div class="sys"><span>🔒 Keep the talk and payment on NUMN — emails, phone numbers and other apps are blocked to protect you.</span></div>' + c.messages.map(function(m){
+    if (m.kind === "sys" || (m.kind === "order" && !m.order)) return '<div class="sys"><span>' + esc(m.body) + "</span></div>";
+    if (m.kind === "order") return '<div class="sys"><span>' + esc(m.body) + ' <a href="#" data-oo="' + m.order.code + '">Open order →</a></span></div>';
+    if (m.kind === "offer" && m.offer){ var x = m.offer, act = "";
+      if (x.status === "pending") act = c.i_am === "buyer" ? '<div class="row" style="margin-top:8px"><button class="btn pri sm" data-acc="' + x.id + '">✅ Accept & pay</button><button class="btn sm red" data-dec="' + x.id + '">Decline</button></div>' : '<button class="btn sm red" data-wd="' + x.id + '" style="margin-top:8px">Withdraw</button>';
+      else if (x.order) act = '<a href="#" data-oo="' + x.order + '">Open order ' + x.order + " →</a>";
+      return '<div class="m' + (m.mine ? " me" : "") + '"><div class="offer"><span class="kv" style="font-size:12px">📝 CUSTOM OFFER · ' + esc(x.status.toUpperCase()) + "</span><h4>" + esc(x.title) + '</h4><div style="font-size:14px;white-space:pre-wrap">' + esc(x.descr || "") + '</div><div class="p">' + usd(x.price) + '</div><div class="kv">⏱ ' + x.days + " days · 🔁 " + x.revisions + " revisions</div>" + act + "</div></div>"; }
+    return '<div class="m' + (m.mine ? " me" : "") + '"><div class="bub">' + esc(m.body) + "<small>" + new Date(m.at).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) + "</small></div></div>";
+  }).join("") + (c.orders.length ? '<div class="sys"><span>Orders: ' + c.orders.map(function(x){ return '<a href="#" data-oo="' + x.code + '">' + x.code + " (" + esc(STATUS[x.status] || x.status) + ")</a>"; }).join(" · ") + "</span></div>" : "");
+  ml.querySelectorAll("[data-oo]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); openOrder(a.dataset.oo); }; });
+  ml.querySelectorAll("[data-wd]").forEach(function(b){ b.onclick = function(){ chatAct({action: "withdraw", offer: +b.dataset.wd}); }; });
+  ml.querySelectorAll("[data-dec]").forEach(function(b){ b.onclick = function(){ chatAct({action: "decline", offer: +b.dataset.dec}); }; });
+  ml.querySelectorAll("[data-acc]").forEach(function(b){ b.onclick = function(){ var req = prompt("Anything the freelancer should know? (you can attach files after paying)", "") || "", code = null, oid = +b.dataset.acc;
+    DV.pay.open({title: "✅ Accept the offer", note: "Your NUMN waits safely until you accept the delivered work.", intent: async function(){ var r = await DV.api(API + "chats/" + c.id, {method: "POST", body: {action: "accept", offer: oid, requirements: req}}); code = r.order.code; return r.pay; },
+      onPaid: function(){ openChat(c.id, false); if (code) setTimeout(function(){ openOrder(code); }, 800); }}); }; });
+  if (scroll || atB) ml.scrollTop = ml.scrollHeight;
+}
+async function chatAct(b){ try { var r = await DV.api(API + "chats/" + CHAT.id, {method: "POST", body: b}); CHAT = r.chat; paintChat(true); return true; } catch(e){ DV.alert(e.message); return false; } }
+async function sendMsg(){ var t = $("cT").value.trim(); if (!t) return; if (await chatAct({body: t})){ $("cT").value = ""; $("cT").style.height = "auto"; } }
+$("cS").onclick = sendMsg;
+$("cT").addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey && innerWidth > 700){ e.preventDefault(); sendMsg(); } });
+$("cT").addEventListener("input", function(){ this.style.height = "auto"; this.style.height = Math.min(140, this.scrollHeight) + "px"; });
+$("cOffer").onclick = function(){
+  $("fBox").innerHTML = '<button class="btn sm xb" data-x>✕</button><h3>📝 Custom offer</h3><label>What you will do</label><input class="inp" id="oT" maxlength="120" value="' + esc(CHAT.gig ? CHAT.gig.title : "") + '">' +
+    '<label>Details</label><textarea class="inp" id="oD" rows="4" maxlength="3000"></textarea><div class="grid3"><div><label>Price (USD)</label><input class="inp" id="oP" inputmode="decimal" value="' + esc(CHAT.gig ? CHAT.gig.price : "") + '"></div><div><label>Days</label><input class="inp" id="oDy" type="number" value="3"></div><div><label>Revisions</label><input class="inp" id="oR" type="number" value="1"></div></div>' +
+    '<p class="kv" style="font-size:12.5px">The client pays in NUMN; you get the price minus ' + META.fee_pct + '% when the work is accepted.</p><div class="msg" id="oMsg"></div><button class="btn pri" id="oGo" style="width:100%">Send offer</button>';
+  $("fBox").querySelector("[data-x]").onclick = function(){ modal("mF", false); };
+  $("oGo").onclick = async function(){ try { var r = await DV.api(API + "chats/" + CHAT.id, {method: "POST", body: {action: "offer", title: $("oT").value, descr: $("oD").value, price: $("oP").value, days: $("oDy").value, revisions: $("oR").value}}); CHAT = r.chat; paintChat(true); modal("mF", false); } catch(e){ show("oMsg", esc(e.message), "err"); } };
+  modal("mF", true);
+};
+
+/* ---------------- orders ---------------- */
+async function viewOrders(as){
+  if (!signed()) return needIn(function(){ viewOrders(as); });
+  try { var d = await DV.api(API + "orders?as=" + as); } catch(e){ $("view").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  $("view").innerHTML = (d.stats ? '<div class="tot"><div><small>Earned (after fee)</small><b>' + esc(d.stats.earned_btn) + ' NUMN</b></div><div><small>Completed</small><b>' + d.stats.completed + '</b></div><div><small>In progress</small><b>' + d.stats.active + "</b></div></div>" : "") +
+    (d.orders.map(function(o){ var p = as === "seller" ? o.buyer : o.seller; return '<div class="oc" data-o="' + o.code + '">' + av(p) + '<div class="t"><b>' + esc(o.title) + "</b><small>" + o.code + " · " + esc(p.label) + " · " + usd(o.price) + (o.late_hours ? " · ⚠️ " + o.late_hours + " h late" : o.due && ["active", "revision"].indexOf(o.status) >= 0 ? " · due " + new Date(o.due).toLocaleDateString() : "") + '</small></div><span class="st ' + o.status + '">' + esc(STATUS[o.status] || o.status) + "</span></div>"; }).join("") || '<p class="empty">No orders yet.</p>');
+  $("view").querySelectorAll("[data-o]").forEach(function(el){ el.onclick = function(){ openOrder(el.dataset.o); }; });
+}
+async function openOrder(code){
+  try { var o = (await DV.api(API + "orders/" + code)).order; } catch(e){ DV.alert(e.message); return; }
+  var me = o.i_am, open = ["active", "revision", "delivered", "disputed"].indexOf(o.status) >= 0, acts = [], fl = ["active", "delivered", "completed"], idx = fl.indexOf(o.status === "revision" ? "active" : o.status);
+  var now = Date.now() / 1000, act3 = ["active", "revision", "delivered"].indexOf(o.status) >= 0, bt = function(a, c, x){ acts.push('<button class="btn ' + c + '" data-a="' + a + '">' + x + "</button>"); };
+  if (me === "seller" && ["active", "revision"].indexOf(o.status) >= 0) bt("deliver", "pri", "📦 Deliver work");
+  if (me === "seller" && o.status === "delivered" && now >= o.claim_at) bt("claim", "pri", "💰 Collect the payment");
+  if (me === "buyer" && (act3 || o.status === "disputed")) bt("accept", o.status === "delivered" ? "pri" : "", o.status === "delivered" ? "✅ Accept & pay the freelancer" : "Pay the freelancer now");
+  if (me === "buyer" && o.status === "delivered" && o.revisions_left) bt("revision", "", "🔁 Ask for a revision (" + o.revisions_left + " left)");
+  if (me === "buyer" && o.late_ok) bt("cancelLate", "red", "Take the coins back — it is late");
+  if (me === "buyer" && act3 && !o.cancel_by) bt("cancel_request", "red", "Ask to cancel");
+  if (me === "seller" && (act3 || o.status === "disputed")) bt("refund", "red", "Refund the client");
+  if (me !== "team" && act3) bt("problem", "red", "⚠️ Problem");
+  if (me === "team" && o.status === "disputed"){ bt("r100", "pri", "Team: pay freelancer"); bt("r0", "red", "Team: refund client"); bt("rx", "", "Team: split…"); }
+  if (me === "buyer" && o.status === "completed" && !o.rating) acts.push('<div class="card" style="width:100%"><b>⭐ Rate the work</b><div class="stars" id="rS" data-v="5">' + [1,2,3,4,5].map(function(n){ return '<button data-n="' + n + '" class="on">★</button>'; }).join("") + '</div><input class="inp" id="rT" placeholder="A few words for others"><button class="btn sm pri" data-a="review" style="margin-top:6px">Send</button></div>');
+  var tok = encodeURIComponent(DV.auth.token || "");
+  $("oBox").innerHTML = '<button class="btn sm xb" data-x>✕</button><h3>' + esc(o.title) + '</h3><div class="row"><span class="st ' + o.status + '">' + esc(STATUS[o.status] || o.status) + '</span><span class="kv">' + o.code + " · " + usd(o.price) + (o.paid_btn ? " (" + o.paid_btn + " NUMN)" : "") + "</span></div>" +
+    (idx >= 0 ? '<div class="steps">' + fl.map(function(s, i){ return '<div class="' + (i <= idx ? "on" : "") + '"></div>'; }).join("") + "</div>" : "") +
+    '<div class="kv">' + (me === "seller" ? "Client: <b>" + esc(o.buyer.label) + "</b>" : "Freelancer: <b>" + esc(o.seller.label) + "</b>") + (o.due ? " · due <b>" + new Date(o.due).toLocaleString() + "</b>" : "") + (o.late_hours ? ' · <span style="color:#fbbf24">' + o.late_hours + " h late</span>" : "") + "</div>" +
+    (o.claim_at ? '<div class="kv">⏳ ' + (me === "buyer" ? "Please answer before <b>" : "If the client doesn't answer, you can collect the payment from <b>") + new Date(o.claim_at * 1000).toLocaleString() + "</b>" + (me === "buyer" ? ". After that the freelancer can collect the payment." : ".") + "</div>" : "") +
+    (o.escrow.id ? '<div class="kv">🔒 Escrow number ' + o.escrow.id + ' · <a href="/escrow/" target="_blank">How it works</a></div>' : "") +
+    (o.cancel_by ? '<div class="msg warn">✋ The ' + esc(o.cancel_by) + " asked to cancel.</div>" : "") + (o.note ? '<div class="msg warn">⚠️ ' + esc(o.note) + "</div>" : "") +
+    (o.requirements ? '<h4>📝 Requirements</h4><div style="white-space:pre-wrap;font-size:14px">' + esc(o.requirements) + "</div>" : "") +
+    (o.delivery ? '<h4>📦 Delivery message</h4><div style="white-space:pre-wrap;font-size:14px">' + esc(o.delivery) + "</div>" : "") +
+    '<h4>📎 Files</h4><div class="files">' + (o.files.map(function(f){ return '<div class="f">' + (f.kind === "delivery" ? "📦" : "📝") + "<span>" + esc(f.name) + ' <small class="kv">· ' + (f.kind === "delivery" ? "from freelancer" : "from client") + " · " + Math.max(1, Math.round(f.size / 1024)) + ' KB</small></span><a class="btn sm" href="' + API + "files/" + f.id + "?t=" + tok + '">⬇</a></div>'; }).join("") || '<p class="kv">No files yet.</p>') + "</div>" +
+    (open ? '<div class="row" style="margin-top:6px"><input type="file" id="oF" class="inp" style="flex:1"><button class="btn sm" id="oUp">⬆ Upload</button></div><p class="kv" style="font-size:12px">' + (me === "seller" ? "Upload the finished work, then press Deliver." : "Add briefs, examples or files to work on.") + " Max 25 MB.</p>" : "") +
+    '<div class="row" style="margin:12px 0">' + acts.join("") + '</div><button class="btn sm" id="oChat">💬 Open the chat</button><div class="msg" id="oMsg"></div>';
+  var B = $("oBox"); B.querySelector("[data-x]").onclick = function(){ modal("mO", false); };
+  $("oChat").onclick = function(){ modal("mO", false); go("chats"); openChat(o.chat); };
+  var up = $("oUp"); if (up) up.onclick = async function(){ var f = $("oF").files[0]; if (!f) return; var fd = new FormData(); fd.append("file", f); up.disabled = true; show("oMsg", "Uploading…");
+    try { await DV.api(API + "orders/" + o.code + "/files", {method: "POST", body: fd}); openOrder(o.code); } catch(e){ show("oMsg", esc(e.message), "err"); } up.disabled = false; };
+  var rs = $("rS"); if (rs) rs.onclick = function(e){ var b = e.target.closest("[data-n]"); if (!b) return; rs.dataset.v = b.dataset.n; rs.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", +x.dataset.n <= +b.dataset.n); }); };
+  async function act(a, extra){ try { await DV.api(API + "orders/" + o.code, {method: "POST", body: Object.assign({action: a}, extra || {})}); openOrder(o.code); if (TAB === "buying" || TAB === "selling") go(TAB); } catch(e){ show("oMsg", esc(e.message), "err"); } }
+  B.querySelectorAll("[data-a]").forEach(function(b){ b.onclick = async function(){ var a = b.dataset.a;
+    var F = {claim: ["claim", "Collect the payment for this order?"], accept: ["accept", "Pay the freelancer now? This can't be undone."], cancelLate: ["cancelLate", "Take all coins back and close the order?"],
+      refund: ["refund", "Send the full amount back to the client and close the order? This can't be undone."], r100: ["resolve", "Pay the freelancer everything, minus the fee?", 10000], r0: ["resolve", "Send everything back to the client?", 0]}[a];
+    if (a === "deliver"){ var m = prompt("Delivery message for the client:", "Here is your finished work. Thank you!"); if (m !== null) step("deliver", [], "deliver", m); }
+    else if (a === "revision"){ var r = prompt("What should change?", ""); if (r) step("sendBack", [], "revision", r); }
+    else if (a === "problem"){ var r3 = prompt("What is the problem?", ""); if (r3) step("dispute", [], "problem", r3); }
+    else if (a === "rx"){ var s = prompt("How many percent for the freelancer (0 to 100)?", "50"); if (s !== null && /^\d{1,3}$/.test(s) && +s <= 100) step("resolve", [+s * 100]); }
+    else if (F){ if (await DV.confirm(F[1], {ok: "Yes"})) step(F[0], F[2] == null ? [] : [F[2]]); }
+    else if (a === "cancel_request"){ var r2 = prompt("Why do you want to cancel?", ""); if (r2 !== null) act(a, {reason: r2}); }
+    else if (a === "review") act(a, {rating: +($("rS").dataset.v || 5), text: $("rT").value}); }; });
+  async function step(fn, args, kind, words){      /* one wallet transaction to the escrow contract, then the order follows it */
+    var bs = B.querySelectorAll("[data-a]"); bs.forEach(function(b){ b.disabled = true; });
+    try {
+      if (kind) await DV.api(API + "orders/" + o.code, {method: "POST", body: {action: "prep", kind: kind, message: words}});
+      show("oMsg", DV.isWalletConnect() ? "Open your wallet app and approve…" : "Approve it in your wallet…", "warn");
+      var tx = await DV.escrow(o.escrow.address, fn, [o.escrow.id].concat(args || []));
+      show("oMsg", "Sent. Confirming on Numen… You can close this page; the order catches up by itself.", "warn");
+      for (var k = 0; k < 60; k++){
+        await new Promise(function(r){ setTimeout(r, 5000); }); var d = null;
+        try { d = await DV.api(API + "orders/" + o.code, {method: "POST", body: {action: "tx", tx_hash: tx}}); } catch(x){ if (x.status === 400) throw x; }
+        if (d && d.status === "paid"){ await openOrder(o.code); if (TAB === "buying" || TAB === "selling") go(TAB); return; }
+      }
+      show("oMsg", "Still confirming. Open the order again in a few minutes.", "warn");
+    } catch(e){ show("oMsg", esc(DV.errText(e, "sent")), "err"); }
+    bs.forEach(function(b){ b.disabled = false; });
+  }
+  modal("mO", true);
+}
+
+/* ---------------- team ---------------- */
+async function viewTeam(){
+  try { var d = await DV.api(API + "team"); } catch(e){ $("view").innerHTML = '<p class="empty">' + esc(e.message) + "</p>"; return; }
+  $("view").innerHTML = "<h3>⚠️ Problems</h3>" + (d.disputes.map(function(o){ return '<div class="oc" data-o="' + o.code + '"><div class="t"><b>' + esc(o.title) + "</b><small>" + o.code + " · " + esc(o.buyer.label) + " → " + esc(o.seller.label) + " · " + usd(o.price) + " · " + esc(o.note) + "</small></div></div>"; }).join("") || '<p class="kv">None 🎉</p>');
+  $("view").querySelectorAll("[data-o]").forEach(function(el){ el.onclick = function(){ openOrder(el.dataset.o); }; });
+}
+
+/* ---------------- start ---------------- */
+async function unread(){ if (!signed()) return; try { var n = (await DV.api(API + "unread")).unread; $("unN").hidden = !n; $("unN").textContent = n; } catch(e){} }
+(async function(){
+  try { META = await DV.api(API + "meta"); } catch(e){ $("view").innerHTML = '<p class="empty">Freelance is unavailable right now.</p>'; return; }
+  var q = new URLSearchParams(location.search);
+  go("browse");
+  if (q.get("g")){ history.replaceState(null, "", "/freelance/"); openGig(+q.get("g")); }
+  if (q.get("c")){ history.replaceState(null, "", "/freelance/"); go("chats"); openChat(+q.get("c")); }
+  if (q.get("o")){ history.replaceState(null, "", "/freelance/"); openOrder(q.get("o")); }
+  if (q.get("j")){ history.replaceState(null, "", "/freelance/"); go("jobs"); openJob(+q.get("j")); }
+  DV.api(API + "team").then(function(){ document.querySelector('[data-t="team"]').hidden = false; }).catch(function(){});
+  unread(); setInterval(unread, 30000);
+  DV.onChange(function(){ unread(); if (TAB !== "browse") go(TAB); });
+})();
+})();
+</script>
+<script src="/help/help.js?v=a8899207" defer></script><!-- DBL_HELP_V1 -->
+<script src="/acct/cart.js?v=a8899207" defer></script><!-- DBL_ACCT_V1 -->
+<script src="/acct/geo.js?v=a8899207"></script><!-- DBL_GEO_V1 -->
+</body>
+</html>

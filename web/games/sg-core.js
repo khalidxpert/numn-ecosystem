@@ -73,7 +73,7 @@ function isWC(){ return !inj() && !!wcProv; }
 function loadWC(){
   if (wcLoading) return wcLoading;
   wcLoading = new Promise(function(ok, bad){
-    var s = document.createElement("script"); s.src = "/games/wc.js?v=aca83dc3"; s.onload = ok;
+    var s = document.createElement("script"); s.src = "/games/wc.js?v=a8899207"; s.onload = ok;
     s.onerror = function(){ wcLoading = null; bad(new Error("Could not load WalletConnect. Check your internet and try again.")); };
     document.head.appendChild(s);
   }).then(function(){
@@ -112,7 +112,7 @@ function paint(){
 document.addEventListener("DOMContentLoaded", function(){
   try { var p = JSON.parse(lsGet("numn_ptx") || "null"); } catch(e){ return; }
   if (!p || !p.tx) return; if (Date.now() - p.at > 2 * 86400000){ lsSet("numn_ptx", null); return; }
-  api(API + "pay/" + p.code, {method: "POST", body: {tx_hash: p.tx}, noAuth: true}).then(function(s){ if (s.status === "paid") lsSet("numn_ptx", null); }).catch(function(){});
+  (p.esc ? api("/api/shop/drops/fl/orders/" + p.code, {method: "POST", body: {action: "tx", tx_hash: p.tx}}) : api(API + "pay/" + p.code, {method: "POST", body: {tx_hash: p.tx}, noAuth: true})).then(function(s){ if (s.status === "paid") lsSet("numn_ptx", null); }).catch(function(){});
 });
 async function toBase(){
   await toChain();
@@ -272,6 +272,18 @@ function ask(o){
     document.body.appendChild(d);
   });
 }
+/* Escrow contract calls. Every step is a transaction that you approve in your own wallet. The source of the contract is in the public repository. */
+var ESC = {"open": "0x27cfc888", "deliver": "0x3bd5d173", "sendBack": "0x421b79a6", "accept": "0x19b05f49", "refund": "0x278ecde1", "claim": "0x379607f5", "cancelLate": "0x9e3ab64c", "dispute": "0x86d6282c", "resolve": "0xd1691a6f", "splitStale": "0x62609ac2", "arbiter": "0xfe25e00a", "feeReceiver": "0xb3f00674"};
+function word(v){ v = typeof v === "string" && /^0x/.test(v) ? v.slice(2).toLowerCase() : BigInt(v).toString(16); return v.padStart(64, "0"); }
+async function escSend(to, fn, args, value){
+  if (!eth()) await connect();
+  var e = eth(), a = await e.request({method: "eth_requestAccounts"}), user = (a && a[0] || "").toLowerCase();
+  if (auth.wallet && user !== auth.wallet) throw new Error("Your wallet is open on " + short(user) + ", but you are signed in as " + short(auth.wallet) + ". Switch the account in your wallet and try again. Nothing was sent.");
+  if (!ESC[fn] || !/^0x[0-9a-f]{40}$/i.test(to || "")) throw new Error("Escrow is not open. Nothing was sent.");
+  await toBase();
+  var t = {from: user, to: to, data: ESC[fn] + args.map(word).join("")}; if (value) t.value = "0x" + BigInt(value).toString(16);
+  return e.request({method: "eth_sendTransaction", params: [t]});
+}
 /* NUMN payment popup: DV.pay.open({title, note, intent: async () => quote, onPaid}) */
 var pay = (function(){
   var timer = null, cur = null;
@@ -291,6 +303,12 @@ var pay = (function(){
   var B = "width:100%;margin-top:8px;padding:11px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;";
   function done(s){ clearInterval(timer); lsSet("numn_ptx", null); msg("✅ Paid — thank you!", "ok"); var cb = cur && cur.onPaid; setTimeout(function(){ close(); if (cb) cb(s); }, 1300); }
   async function check(p, tx){
+    if (p.escrow){
+      if (!tx) return false;
+      var r = await api("/api/shop/drops/fl/orders/" + p.code, {method: "POST", body: {action: "tx", tx_hash: tx}});
+      if (r.status === "paid"){ done(r); return true; }
+      msg("Payment found — confirming on Numen (" + (r.confirmations || 0) + "/" + (r.need || 6) + ")…"); return false;
+    }
     var s = tx ? await api(API + "pay/" + p.code, {method: "POST", body: {tx_hash: tx}, noAuth: true}) : await api(API + "pay/" + p.code, {noAuth: true});
     if (s.status === "paid"){ done(s); return true; }
     if (s.status === "confirming") msg("Payment found — confirming on Numen (" + (s.confirmations || 0) + "/" + (s.need || 5) + ")…");
@@ -309,9 +327,10 @@ var pay = (function(){
       var bal = BigInt(await e.request({method: "eth_getBalance", params: [user, "latest"]}) || "0x0");
       if (bal < BigInt(p.amount_raw)) throw new Error("You need " + esc(p.amount_ui) + " NUMN; this wallet has " + (Number(bal) / 1e18).toFixed(2) + ' NUMN.');
       msg(isWC() ? "Open your wallet app and approve the payment…" : "Approve the payment in your wallet…");
-      var tx = await e.request({method: "eth_sendTransaction", params: [{from: user, to: p.receiver, value: "0x" + BigInt(p.amount_raw).toString(16)}]});
-      lsSet("numn_ptx", JSON.stringify({code: p.code, tx: tx, at: Date.now()})); msg("Sent — confirming on Numen (about a minute)…");
-      for (var k = 0; k < 40; k++){ await new Promise(function(r){ setTimeout(r, 6000); }); try { if (await check(p, tx)) return; } catch(x){} }
+      var tx = p.escrow ? await escSend(p.escrow, "open", [p.ref, p.seller, p.work_days, p.revisions], p.amount_raw)
+        : await e.request({method: "eth_sendTransaction", params: [{from: user, to: p.receiver, value: "0x" + BigInt(p.amount_raw).toString(16)}]});
+      lsSet("numn_ptx", JSON.stringify({code: p.code, tx: tx, at: Date.now(), esc: !!p.escrow})); msg("Sent — confirming on Numen (about a minute)…");
+      for (var k = 0; k < 40; k++){ await new Promise(function(r){ setTimeout(r, 6000); }); try { if (await check(p, tx)) return; } catch(x){ if (p.escrow && x.status === 400) throw x; } }
     } catch(x){ msg(esc(errText(x, "charged")), "err"); }
     btn.disabled = false;
   }
@@ -323,7 +342,7 @@ var pay = (function(){
       + '<input id="sgPTx" placeholder="Or paste the transaction hash 0x…" style="width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border-radius:10px;border:1px solid #334155;background:transparent;color:inherit;font:inherit">'
       + '<button id="sgPC" style="' + B + 'border:1px solid #475569;background:transparent;color:#e5e7eb">✅ I have paid — check now</button>'
       + '<p id="sgPayM" style="min-height:1.2em;margin:10px 0 0;font-size:14px"></p>'
-      + '<p style="color:#94a3b8;font-size:12px;margin:8px 0 0">Pay from the wallet you signed in with, on the Numen network.</p>';
+      + '<p style="color:#94a3b8;font-size:12px;margin:8px 0 0">' + (p.escrow ? 'The coins go to the escrow contract <code style="word-break:break-all">' + esc(p.escrow) + '</code>, not to us. <a href="/escrow/" target="_blank" style="color:#7cc8ff">How it works</a>' : 'Pay from the wallet you signed in with, on the Numen network.') + '</p>';
     $("sgPW").onclick = function(){ payWallet(p, this); };
     $("sgPC").onclick = function(){ var tx = ($("sgPTx").value || "").trim(); msg("Checking Numen…"); check(p, tx).then(function(ok){ if (!ok && !tx) msg("Not found yet — it can take a minute. We keep checking."); }).catch(function(x){ msg(esc(x.message), "err"); }); };
     $("sgPQ").onclick = function(){
@@ -351,14 +370,15 @@ var pay = (function(){
 })();
 /* payments switch: the server says what is open (btn/config) */
 var PAY = false, TIPS = false;
-fetch("/api/shop/drops/btn/config/").then(function(r){ return r.json(); }).then(function(c){ PAY = !!c.payments; TIPS = !!c.tips; }).catch(function(){});
+var CONF = fetch("/api/shop/drops/btn/config/").then(function(r){ return r.json(); }).then(function(c){ PAY = !!c.payments; TIPS = !!c.tips; return c; }).catch(function(){ return {}; });
 function soon(){ return ask({icon: "⏳", title: "Coming soon", text: "Payments and tips in NUMN are not open yet. Everything else here is free to use.", alert: true}); }
 document.addEventListener("click", function(e){
   if (TIPS) return;
   if (e.target.closest && e.target.closest('[data-tip],[data-tipw],#sendBtn,#gpTip,[data-a="btn"]')){ e.preventDefault(); e.stopImmediatePropagation(); soon(); }
 }, true);
-document.addEventListener("DOMContentLoaded", function(){       /* honest notice: escrow is not open */
+document.addEventListener("DOMContentLoaded", async function(){       /* honest notice: escrow is not open */
   var m = /^\/(freelance|market)\/$/.exec(location.pathname), w = document.querySelector(".wrap"); if (!m || !w) return;
+  if (m[1] === "freelance" && (await CONF).escrow) return;
   var d = document.createElement("div"); d.style.cssText = "border:1px solid #b45309;background:#2a1d08;color:#fde68a;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.5";
   d.innerHTML = m[1] === "freelance" ? "<b>Paying for orders in NUMN is not open yet.</b> You can post gigs and jobs and chat for free. Do not send coins to anyone in advance. When escrow opens, the freelancer gets the price minus a <b>10% fee</b>."
     : '<b>Paying for orders in NUMN is not open yet.</b> Cash on delivery works where the shop offers it. A starter shop with 10 products is free, and so is the <a href="/market/brand/" style="color:#fff">brand kit</a>. Supplier plans: Gold $5 for 30 days, 100 products; Platinum $15 for 30 days, 1,000 products. When escrow opens, the seller gets the price minus a <b>10% fee</b>. Do not send coins to anyone in advance.';
@@ -374,7 +394,7 @@ window.DV = {
   get wallet(){ return wallet; }, get auth(){ return auth; },
   signIn: signIn, signOut: signOut, api: api, pay: pay, openInWallet: openIn,
   provider: async function(){ if (!eth()) await connect(); else if (isWC() && !wallet) await connect(); return eth(); },
-  isWalletConnect: isWC, toBase: toBase, errText: errText,
+  escrow: escSend, isWalletConnect: isWC, toBase: toBase, errText: errText,
   confirm: function(t, o){ o = o || {}; o.text = t; return ask(o); },
   alert: function(t, o){ o = o || {}; o.text = t; o.alert = true; return ask(o); }
 };

@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"test": "node build.js && node test.js"},
+  "devDependencies": {"solc": "0.8.24", "ganache": "^7.9.2", "ethers": "^6.0.0"}
+}

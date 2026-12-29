@@ -1,4 +1,5 @@
 node_modules/
+build.json
 __pycache__/
 .env
 *.sqlite3
