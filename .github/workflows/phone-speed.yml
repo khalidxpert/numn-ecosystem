@@ -1,0 +1,32 @@
+name: Phone speed test
+on:
+  push:
+    branches: [phone-speed-test]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --manifest-path kernel/Cargo.toml --test agree -- --nocapture
+      - run: cargo test --release --manifest-path native/Cargo.toml
+  apk:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target aarch64-linux-android && rustup default stable
+      - run: ./build.sh
+      - run: sha256sum numn-speed-test.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: numn-speed-test, path: numn-speed-test.apk }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete phone-speed-test --yes --cleanup-tag || true
+          gh release create phone-speed-test numn-speed-test.apk --prerelease --target "$GITHUB_SHA" --title "NUMN phone speed test" --notes "Measures how fast an Android phone computes Numen work. It mines nothing, needs no address and has no internet permission. 64-bit Android 7 or newer."
