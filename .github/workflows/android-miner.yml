@@ -1,0 +1,45 @@
+name: Android miner
+on:
+  push:
+    branches: [android-miner]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --manifest-path kernel/Cargo.toml --test agree -- --nocapture
+      - run: cargo test --release --manifest-path native/Cargo.toml
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target aarch64-linux-android --target x86_64-linux-android && rustup default stable
+      - run: ABIS=x86_64 ./build.sh
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 35, arch: x86_64, target: google_apis, profile: pixel_6, disable-animations: true, script: ./ui-test.sh }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
+  apk:
+    needs: [check, screens]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target aarch64-linux-android && rustup default stable
+      - env: { KEYSTORE_B64: "${{ secrets.MINER_KEYSTORE_B64 }}", KEYSTORE_PASS: "${{ secrets.MINER_KEYSTORE_PASS }}" }
+        run: ./build.sh && sha256sum numn-miner.apk
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete android-miner-test --yes --cleanup-tag || true
+          gh release create android-miner-test numn-miner.apk --prerelease --target "$GITHUB_SHA" --title "NUMN Miner for Android, test build" --notes "For testers. Mines NUMN to your own address in the Digital Bloom pool (fee 0.75%), on the charger and on battery, with a pause at 40 °C and at 15% battery. 64-bit Android 7 or newer. Independent community app, not run by the Numen team."

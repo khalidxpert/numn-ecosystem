@@ -1,0 +1,14 @@
+[package]
+name = "numen-kernel"
+description = "PoScan mining pipeline, one source compiled for the host, NVIDIA and AMD GPUs."
+version = "1.0.0"
+license = "MIT"
+authors = ["numen-network"]
+edition = "2024"
+publish = false
+
+[dependencies]
+libm = "=0.2.16"
+rand_pcg = { version = "=0.10.2", default-features = false }
+rand_core = { version = "=0.10.1", default-features = false }
+sha2 = { version = "0.11.0", default-features = false }

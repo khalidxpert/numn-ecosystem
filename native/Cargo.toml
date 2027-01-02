@@ -1,0 +1,21 @@
+[package]
+name = "numnminer"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+numen-kernel = { path = "../kernel" }
+blake2 = "0.10"
+getrandom = "0.3"
+jni = { version = "0.21", default-features = false }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
